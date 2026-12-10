@@ -1,0 +1,114 @@
+name: Original Chirpy integrated baseline attempt
+on:
+  push:
+    branches: [experiment/upstream-baseline]
+    paths: ['.github/workflows/upstream-agent.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blenderbot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Test original BlenderBot dependency
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          docker manifest inspect openchirpy/blenderbot:latest > evidence/manifest.json
+          docker pull openchirpy/blenderbot:latest
+          docker run -d --name blenderbot -p 127.0.0.1:8080:80 openchirpy/blenderbot:latest
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 5 http://127.0.0.1:8080/ >/dev/null; then break; fi
+            test "$(docker inspect -f '{{.State.Running}}' blenderbot)" = true
+            sleep 5
+          done
+          curl --fail-with-body -sS --max-time 330 -H 'Content-Type: application/json' -d '{"history":["i am having such a bad day today!"]}' http://127.0.0.1:8080/ | tee evidence/response.json
+          python -c 'import json; x=json.load(open("evidence/response.json")); assert x.get("error") is False and x.get("responses"), x'
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p evidence
+          docker logs blenderbot > evidence/blenderbot.log 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blenderbot-baseline
+          path: evidence/
+  original-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Obtain unmodified upstream revision
+        run: |
+          git clone https://github.com/stanfordnlp/chirpycardinal.git upstream
+          git -C upstream checkout --detach a43f0cf3cc21c406a4acd60428d53c44c15f5947
+          mkdir -p evidence
+          git -C upstream rev-parse HEAD | tee evidence/revision.txt
+      - name: Install upstream requirements in original Python 3.7 environment
+        run: |
+          set -o pipefail
+          docker run --name chirpy-env -v "$PWD/upstream:/src:ro" -w /src python:3.7-slim sh -ec 'apt-get update && apt-get install -y --no-install-recommends build-essential && python -m pip install pip==24.0 && python -m pip install -r requirements.txt && python -m nltk.downloader punkt stopwords wordnet averaged_perceptron_tagger cmudict' 2>&1 | tee evidence/install.log
+          docker commit chirpy-env chirpy-upstream-env
+      - name: Pull and start original services
+        run: |
+          set -euo pipefail
+          for spec in questionclassifier:3100 dialogact:3200 corenlp:3300 stanfordnlp:3400 gpt2ed:3500 g2p:3600 blenderbot:3700; do
+            name=${spec%:*}
+            port=${spec#*:}
+            docker pull "openchirpy/$name:latest"
+            docker run -d --name "$name" -p "127.0.0.1:$port:80" "openchirpy/$name:latest"
+          done
+          for port in 3100 3200 3300 3400 3500 3600 3700; do
+            ready=0
+            for i in $(seq 1 60); do
+              if curl -fsS --max-time 3 "http://127.0.0.1:$port/" >/dev/null; then ready=1; break; fi
+              sleep 3
+            done
+            test "$ready" = 1
+          done
+      - name: Start local unpopulated Elasticsearch dependency
+        run: |
+          docker run -d --name chirpy-es -p 127.0.0.1:9200:9200 -e discovery.type=single-node -e xpack.security.enabled=false -e ES_JAVA_OPTS="-Xms512m -Xmx512m" docker.elastic.co/elasticsearch/elasticsearch:7.8.0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:9200/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Exercise original LocalAgent without character changes
+        run: |
+          set -o pipefail
+          docker run --rm -i --network host -v "$PWD/upstream:/src:ro" -w /src \
+            -e CHIRPY_HOME=/src -e PYTHONDONTWRITEBYTECODE=1 -e AWS_EC2_METADATA_DISABLED=true \
+            -e ES_HOST=127.0.0.1 -e ES_PORT=9200 -e ES_SCHEME=http \
+            -e question_URL=http://127.0.0.1:3100 -e dialog_act_URL=http://127.0.0.1:3200 \
+            -e corenlp_URL=http://127.0.0.1:3300 -e stanfordnlp_URL=http://127.0.0.1:3400 \
+            -e gpt2ed_URL=http://127.0.0.1:3500 -e g2p_URL=http://127.0.0.1:3600 \
+            -e blenderbot_URL=http://127.0.0.1:3700 chirpy-upstream-env python -u - <<'PY' 2>&1 | tee evidence/agent.log
+          import json, time
+          from servers.local.shell_chat import init_logger
+          from agents.local_agent import LocalAgent
+          init_logger()
+          agent = LocalAgent()
+          print("BASELINE_SCOPE: original agent, original services, unpopulated local Elasticsearch; no full Wikipedia corpus", flush=True)
+          for turn, utterance in enumerate(["", "my name is Alex", "I like reading books", "what kind of books do you enjoy", "I had a good day today", "I went gardening", "what did I say I did today", "good night", "stop"], 1):
+              started = time.monotonic()
+              response, state = agent.process_utterance(utterance)
+              print("TRANSCRIPT "+json.dumps({"turn":turn,"user":utterance,"response":response,"seconds":time.monotonic()-started,"should_end_session":state.get("should_end_session")}), flush=True)
+              assert isinstance(response,str) and response.strip(), "Empty response"
+              if state.get("should_end_session"):
+                  break
+          PY
+      - name: Record service logs and upstream source integrity
+        if: always()
+        run: |
+          mkdir -p evidence
+          for name in questionclassifier dialogact corenlp stanfordnlp gpt2ed g2p blenderbot chirpy-es; do
+            docker logs "$name" > "evidence/$name.log" 2>&1 || true
+          done
+          git -C upstream status --porcelain > evidence/source-status.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-agent-baseline
+          path: evidence/
