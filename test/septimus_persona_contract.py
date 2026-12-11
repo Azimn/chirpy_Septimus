@@ -26,4 +26,32 @@ for history in cases:
         assert result[-1] == original[-1]
     assert history == original
     print('PASS', repr(history))
-print('5 conditioning contracts passed; no model inference performed.')
+# Exercise the actual service handler with a recording agent, not a model.
+from types import SimpleNamespace
+from itertools import zip_longest
+handler = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'handle_message')
+class RecordingAgent:
+    def __init__(self):
+        self.opt = {}
+        self.history = SimpleNamespace(add_reply=lambda text: self.events.append(('bot', text)))
+    def reset(self):
+        self.events = []
+    def observe(self, message):
+        self.events.append(('user', message['text']))
+    def act(self, prefix_text=None):
+        self.prefix = prefix_text
+        return {'beam_texts': [('candidate one', -1.0), ('candidate two', -2.0)]}
+
+agent = RecordingAgent()
+scope.update(blender_agent=agent, zip_longest=zip_longest, update_config=lambda config: config)
+exec(compile(ast.Module(body=[handler], type_ignores=[]), str(source), 'exec'), scope)
+for history in cases:
+    for enabled in ('0', '1'):
+        with patch.dict(os.environ, {'SEPTIMUS_PERSONA_EXPERIMENT': enabled}):
+            output = scope['handle_message']({'history': history, 'prefix': 'Well', 'config': {'temperature': 0.5}})
+        expected = (list(examples) if enabled == '1' else []) + history
+        assert agent.events == [('user' if i % 2 == 0 else 'bot', value) for i, value in enumerate(expected)]
+        assert agent.prefix == 'Well'
+        assert agent.opt['temperature'] == 0.5
+        assert output == {'responses': ('candidate one', 'candidate two'), 'response_probabilities': (-1.0, -2.0)}
+print('5 conditioning and 10 service-boundary contracts passed; no model inference performed.')
