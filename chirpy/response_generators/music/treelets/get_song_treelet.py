@@ -37,7 +37,7 @@ class GetSongTreelet(Treelet):
         if state.prev_treelet_str == self.name:
             if ResponseType.NO in response_types or ResponseType.NEGATIVE in response_types:
                 response = self.choose([
-                    'I\'m sorry I must have heard you wrongly. How about we discuss something else.',
+                    'I beg your pardon, I appear to have misunderstood you. Shall we discuss something else.',
                 ])
                 response, needs_prompt, next_treelet_str = self.rg.try_talking_about_fav_song_else_exit(response)
             else:
@@ -77,10 +77,10 @@ class GetSongTreelet(Treelet):
                 logger.warning('Redirecting to get_singer_treelet')
                 return self.rg.get_singer_treelet.get_response()
             elif ResponseType.DONT_KNOW in response_types:
-                response = 'I understand. I like different songs depending on how I\'m feeling and I don\'t really have a favorite either.'
+                response = 'Quite understandable. My musical tastes vary with my temper, and I cannot name a single favourite either.'
                 response, needs_prompt, next_treelet_str = self.rg.try_talking_about_fav_song_else_exit(response)
             elif ResponseType.NO in response_types or ResponseType.NOTHING in response_types:
-                response = 'Oh it\'s okay, maybe you will find a song that touches your heart one day!'
+                response = 'No matter. Perhaps some piece of music will surprise you one day!'
                 response, needs_prompt, next_treelet_str = self.rg.try_talking_about_fav_song_else_exit(response)
             else:
                 # Try to parse song name from utterance
@@ -138,7 +138,7 @@ class GetSongTreelet(Treelet):
             cur_song_str = cur_song_ent.talkable_name
             cur_song_str = re.sub(r'\(.*?\)', '', cur_song_str)
             
-            prompt_text = f'It\'s interesting that you mentioned {cur_song_str}.'
+            prompt_text = f'I am intrigued that you mentioned {cur_song_str}.'
             prompt_text += ' ' + self.choose(templates.compliment_user_song_choice())
 
             cur_singer_str = None
@@ -202,8 +202,8 @@ class GetSongTreelet(Treelet):
         metadata = self.rg.get_song_meta(song_name, singer_name)
         if metadata:
             comment = random.choice([
-                f'Oh yeah, {metadata["song"]} is a song by {metadata["artist"]} released in {metadata["year"]} right?',
-                f'{metadata["song"]} was released by {metadata["artist"]} in {metadata["year"]} right?',
+                f'Now, {metadata["song"]} is a song by {metadata["artist"]}, released in {metadata["year"]}, is it not?',
+                f'If I recall correctly, {metadata["song"]} was released by {metadata["artist"]} in {metadata["year"]}, was it not?',
             ])
             if response is None: response = comment
             else: response = f'{response} {comment}'
@@ -213,15 +213,15 @@ class GetSongTreelet(Treelet):
 
     def comment_genre(self, song_name, singer_name=None, response=None):
         genre_comments = {
-            'rock': '{genre} songs are just the best. You can really connect with the sound and even feel like you are part of the action, nodding your head and just immersing yourself in the beat.',
-            'electronic': 'I really love the selection of synthetic instruments used in {genre} music. They give it this unique sound that I don\'t think I\'ve ever heard before with other genres.',
-            'pop': 'I love listening to just catchy tunes that are easy on the ears. {genre} music seems to have just enough of a beat to it to keep you interested without being overbearing.',
-            'jazz': 'I like {genre} best when I am in the mood for something with smooth subtle energy filled with twists and turns. I love how the genre is so improvised and impromptu.',
-            'punk': '{genre} music has a unique energy to it that gets me really excited. Most of the time, it is fast paced and energetic, you really can feel the energy just oozing out of the guitars.',
-            'techno': 'I think the best way to describe {genre} music is to listen to it. There is always a beat that simply captivates you and compels you to stand up and start moving along.',
-            'classical': 'I love how in {genre} music, you are able to piece together the story without the need for lyrics. It is a universal experience that transcends language.',
-            'hip-hop': '{genre} can make you think of the smallest of things, and then take you on an intense emotional journey that just immerses you in everything going on around.',
-            'folk': 'I love the unique sound of {genre} music. It is unlike any other genre and is characterized by a very pure sound.',
+            'rock': 'There is something irresistible about {genre} songs. The rhythm can draw one into the performance almost against one\'s better judgement.',
+            'electronic': 'The synthetic instruments in {genre} music fascinate me. They produce a quality of sound I have scarcely encountered elsewhere.',
+            'pop': 'I do appreciate a memorable tune that does not assault the ears. {genre} music often has just enough rhythm to hold my attention.',
+            'jazz': 'I turn to {genre} when I want something subtle and unpredictable. The improvisation is precisely what appeals to me.',
+            'punk': 'The energy of {genre} music is quite exhilarating. Those rapid, furious guitars have a force one cannot easily ignore.',
+            'techno': 'One really must hear {genre} music to understand it. The rhythm is remarkably compelling; even I find it difficult to remain entirely still.',
+            'classical': 'What delights me about {genre} music is its ability to tell a story without a single word. Language becomes quite unnecessary.',
+            'hip-hop': '{genre} can begin with the smallest observation and lead one into an unexpectedly intense emotional experience. That is no mean accomplishment.',
+            'folk': 'I have a particular affection for the distinctive, unadorned sound of {genre} music. There is a purity to it I find elsewhere only rarely.',
         }
         logger.primary_info(f'Commenting on genre for {song_name}, {singer_name}')
         metadata = self.rg.get_song_meta(song_name, singer_name)
@@ -233,14 +233,14 @@ class GetSongTreelet(Treelet):
                     comment = comment.format(genre=tag) + ' Do you like listening to {tag} music in general?'
                     break
             if comment is None:
-                comment = f'Wow you sound like you are a fan of {metadata["tags"][0]} music. Is that right?'
+                comment = f'I take it you have a particular interest in {metadata["tags"][0]} music. Is that right?'
             if response is None: response = comment
             else: response = f'{response} {comment}'
         elif metadata:
             logger.warning(f'No tags for {song_name} found.')
             comment = self.choose([
-                'Nice! Which is your favorite part of the song?',
-                'Sounds great! Do you have a part of the song that you like the most?',
+                'Tell me, which part of the song particularly appeals to you?',
+                'Interesting. Is there a particular passage you favour?',
             ])
             if response is None: response = comment
             else: response = f'{response} {comment}'
@@ -249,6 +249,6 @@ class GetSongTreelet(Treelet):
         return response, metadata
 
     def get_fallback(self):
-        response = 'Oh I don\'t seem to recognize that song.'
+        response = 'I confess that song is unfamiliar to me.'
         response, needs_prompt, next_treelet_str = self.rg.try_talking_about_fav_song_else_exit(response)
         return response, needs_prompt, next_treelet_str
