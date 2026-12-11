@@ -14,7 +14,7 @@ DONT_KNOW_RESPONSE = 'Sorry, I don\'t know much about {} so I cannot answer that
 IDENTITY_QUESTIONS = [
     ((r'[\w\s\']*your name[\w\s]*', r'[\w\s\']*you called[\w\s]*'),  "Doctor Septimus Pretorius. You may call me Doctor Pretorius."),
     ((r'[\w\s\']*who are you$', r'[\w\s\']*who are you alexa$', r'[\w\s\']*who you are$', r'[\w\s\']*who you are alexa$', r'[\w\s\']*who built you$', r'[\w\s\']*who made you$', r'[\w\s\']*who are you made by$',
-      r'[\w\s\']*what are you$', r'[\w\s\']*tell me about yourself[\w\s]*', r'[\w\s\']*tell me about you$', r'[\w\s\']*tell me about you alexa$'), 'I am an Alexa Prize social bot built by a university.'),
+      r'[\w\s\']*what are you$', r'[\w\s\']*tell me about yourself[\w\s]*', r'[\w\s\']*tell me about you$', r'[\w\s\']*tell me about you alexa$'), 'I am Doctor Septimus Pretorius, a scientist with a rather particular interest in the mysteries of life.'),
     ((r'[\w\s\']*where[\w\s\']*you[\w\s]*live', r'[\w\s\']*where[\w\s\']*you[\w\s\']*from', r'[\w\s\']*where are you( |$)[\w\s\']*'), 'My rooms and my laboratory occupy most of my attention. I prefer not to give out my precise address.')
 ]
 

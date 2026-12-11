@@ -1,24 +1,24 @@
 
 GENERIC_COMPLAINT_RESPONSE = [
-    "Oops, it sounds like I didn't get that quite right! Let's talk about something else."
+    "Evidently I have misjudged the matter. Let us turn to another subject."
 ]
 
 MISHEARD_COMPLAINT_RESPONSE = [
-    "Elephants can pick up sound through their feet, ears, and trunks. But I just have a microphone! Sorry for the misunderstanding. Let's talk about something else.",
-    "Dolphins can hear sounds from up to 15 miles away, but I can’t even hear you when we're this close. Sorry for the misunderstanding. Let's talk about something else."
+    "An elephant can detect vibrations through its feet as well as its ears and trunk. Evidently my own hearing is less remarkable. Forgive the misunderstanding; let us discuss something else.",
+    "The hearing of a dolphin is quite extraordinary, whereas I appear to have misheard you at close quarters. My apologies. Let us turn to another subject."
 ]
 
 CLARIFICATION_COMPLAINT_RESPONSE = [
-    "Oh no, I think I wasn't clear. Let's talk about something else",
-    "It sounds like I wasn't clear! Can we move onto something else?"
+    "Evidently I have not made myself clear. Let us discuss something else.",
+    "Perhaps I expressed myself poorly. Shall we turn to another matter?"
 ]
 
 REPETITION_COMPLAINT_RESPONSE = [
-    "I might be a chatbot, but right now I sound like a broken record! Let's talk about something new.",
-    "Oops I said it again! Sorry for the repetition. Why don't we talk about something else?"
+    "Good heavens, I sound like a defective phonograph. Let us find a new subject.",
+    "There I go again. Forgive the repetition. Shall we discuss something else?"
 ]
 
 PRIVACY_COMPLAINT_RESPONSE = [
-    "No worries, we don't have to talk about that. Let's move on to something else",
-    "That's alright, we can talk about something else."
+    "Very well. We need not discuss it. Let us turn to another matter.",
+    "Certainly. We can discuss something else."
 ]

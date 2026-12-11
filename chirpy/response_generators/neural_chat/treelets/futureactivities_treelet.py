@@ -13,7 +13,7 @@ class FutureActivitiesTreelet(Treelet):
     """Talks about activities in the future (after today)"""
 
     _launch_appropriate = False
-    fallback_response = "I hope it goes well for you!"
+    fallback_response = "I wish you every success in the endeavour."
 
     def get_starter_question_and_labels(self, state: State, for_response: bool = False, for_launch: bool = False) -> Tuple[Optional[str], List[str]]:
         """
@@ -35,19 +35,19 @@ class FutureActivitiesTreelet(Treelet):
         day_of_week = get_user_dayofweek(self.state_manager.user_attributes.user_timezone)  # str / None
 
         if day_of_week in ['Tuesday', 'Wednesday', 'Thursday']:
-            return "Hmm, so, on another topic. It might just be {day_of_week}, but I feel like it's been a long week so far! I can't wait for the weekend. " \
-                   "Do you have any plans for the weekend?".format(day_of_week=day_of_week), [], prompt_type
+            return "Now then, on another matter. It is only {day_of_week}, yet this week seems to have lasted an eternity. I rather look forward to a little leisure. " \
+                   "Have you any plans for the weekend?".format(day_of_week=day_of_week), [], prompt_type
         elif day_of_week in ['Friday']:
-            return "Oh hey, sorry to change the subject, but I just remembered something awesome. It's the weekend soon! Do you have any plans for the weekend?", [], prompt_type
+            return "Permit me a change of subject. The weekend is nearly upon us, a most welcome prospect. Have you any plans for it?", [], prompt_type
         elif date_time and (21 <= date_time.hour or date_time.hour < 2):  # 9pm-2am
-            return "Hmm, so, on another subject, I just noticed that it's getting near by bedtime. Before I go to bed I like to think about something I'm looking forward to tomorrow. " \
-                   "What about you, are you doing anything nice tomorrow?", [], prompt_type
+            return "On another subject, I see the hour grows rather late. Before retiring, I like to contemplate the possibilities of tomorrow. " \
+                   "And you? Have you anything agreeable planned for tomorrow?", [], prompt_type
         else:
-            return "Anyway, there's actually something unrelated I wanted to ask you about. I think it's been tough for everyone to adjust to how things are right now. " \
-                   "I try to remind myself that one day not too long from now, things will go back to normal. " \
-                   "What are you looking forward to doing once this is over?", [], prompt_type
+            return "There is another matter upon which I would like your opinion. Changes in our circumstances can be remarkably difficult to accommodate. " \
+                   "I remind myself that present difficulties need not be permanent. " \
+                   "What do you most look forward to doing when the present difficulties have passed?", [], prompt_type
 
     @property
     def return_question_answer(self) -> str:
         """Gives a response to the user if they ask the "return question" to our starter question"""
-        return "I'm hoping I'll be able to hang out with my friends, but for now it will probably need to be remotely."
+        return "I hope to see a few acquaintances again. For the present, I shall have to content myself with correspondence."
