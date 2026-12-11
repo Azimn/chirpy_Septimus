@@ -51,13 +51,13 @@ class IntroductoryTreelet(Treelet):
                 text = f"{intro} {custom_comment}"
             elif best_attribute is not None:
                 if best_attribute == 'ingredient':
-                    attribute_comment = f"Personally, I especially like the {best_attribute_value} in it, I think it gives {pronoun} a really nice flavor."
+                    attribute_comment = f"For my part, I particularly favour the {best_attribute_value}; I find it lends {pronoun} a most agreeable flavour."
                 elif best_attribute == 'texture':
                     attribute_comment = f"Personally, I love {pronoun} texture, especially how {copula} so {best_attribute_value}."
                 text = f"{intro} {attribute_comment}"
             elif is_ingredient(cur_food):
                 parent_food = sample_food_containing_ingredient(cur_food)
-                containment_response = f"In my opinion, I think {copula} especially good as a part of {engine.a(parent_food)}."
+                containment_response = f"In my opinion, {copula} particularly good as a component of {engine.a(parent_food)}."
                 text = f"{intro} {containment_response}"
             else:
                 neural_response = self.get_neural_response(prefix=f'I especially love how {pronoun}')

@@ -16,8 +16,8 @@ logger = logging.getLogger('chirpylogger')
 
 
 BREAKFAST_TRANSITION_PHRASES = [
-    "I just noticed that it's breakfast time, my favorite time of day!",
-    "My stomach is telling me that it's breakfast time right now.",
+    "Good heavens, it appears to be breakfast time already!",
+    "My stomach is reminding me that even a scientist requires breakfast.",
 ]
 
 MORNING_TRANSITION_PHRASES = [
@@ -27,8 +27,8 @@ MORNING_TRANSITION_PHRASES = [
 ]
 
 LUNCHTIME_TRANSITION_PHRASES = [
-    "I just noticed that it's lunch time, my favorite time of day!",
-    "My stomach is telling me that it's lunch time right now.",
+    "It appears the hour for luncheon has arrived!",
+    "My appetite suggests it is time for luncheon.",
 ]
 
 AFTERNOON_TRANSITION_PHRASES = [
@@ -38,8 +38,8 @@ AFTERNOON_TRANSITION_PHRASES = [
 ]
 
 DINNER_TRANSITION_PHRASES = [
-    "I just noticed that it's dinner time, my favorite time of day!",
-    "My stomach is telling me that it's dinner time right now.",
+    "Good heavens, it is supper time already!",
+    "My appetite has begun to interfere with my concentration. It must be supper time.",
 ]
 
 EVENING_TRANSITION_PHRASES = [
@@ -49,12 +49,12 @@ EVENING_TRANSITION_PHRASES = [
 ]
 
 NON_TIME_SENSITIVE_STARTER_QUESTIONS = [
-    "I was wondering if you could help me. I'm trying to be a more adventurous eater, but I'm not sure what new recipes I should try out. Do you have any recommendations for what I should cook at home?",
-    "I think one of the best ways to get to know a person is via their stomach. What's one of your favorite things to eat?",
-    "I think the key to a good mood is eating well. What's a food that always makes you feel good?",
+    "I have decided to conduct a few experiments in the culinary arts, though I have yet to settle upon a recipe. What would you recommend I prepare at home?",
+    "A person's culinary preferences are quite revealing, in my experience. Tell me, what is one of your favourite dishes?",
+    "A good meal can have a remarkable effect upon one's spirits. What food invariably improves your mood?",
 ]
 
-HAVENT_EATEN_RESPONSE = "Oh no! I hope you find something good to eat soon! Perhaps instead, you can tell me about a meal you like to have often?"
+HAVENT_EATEN_RESPONSE = "Good heavens! I hope you find something agreeable to eat before long. In the meantime, tell me about a meal you particularly enjoy."
 
 HAVENT_EATEN_PHRASES = [
     "i (haven't|didn't|don't|have not|did not|do not)( (had|have|eaten|eat))?",
@@ -91,7 +91,7 @@ class FoodTreelet(Treelet):
     """Talks about food"""
 
     _launch_appropriate = True
-    fallback_response = "I enjoyed hearing about that. Food is one of life's great pleasures!"
+    fallback_response = "A most agreeable discussion. Food is, after all, one of the great pleasures of being alive!"
     _starter_question_expected_type = ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related
 
     def get_starter_question_and_labels(self, state: State, for_response: bool = False, for_launch: bool = False) -> Tuple[Optional[str], List[str]]:
@@ -124,9 +124,9 @@ class FoodTreelet(Treelet):
 
         # Use a different transition phrase depending on whether it's used for launch sequence
         if for_launch:
-            starter_question = "So, {}".format(starter_question)
+            starter_question = "Now then, {}".format(starter_question)
         else:
-            starter_question = "Hmm, so, on another topic. {}".format(starter_question)
+            starter_question = "On another subject. {}".format(starter_question)
 
         return starter_question, [], PromptType.GENERIC
 
@@ -152,7 +152,7 @@ class FoodTreelet(Treelet):
         """Gives a response to the user if they ask the "return question" to our starter question
                 
         DEPRECATED -- No need w/ blenderbot"""
-        return "Oh, I love eating Mexican food like quesadillas and tacos. I even love to tacobout them, haha!"
+        return "I am rather fond of Mexican cookery, particularly quesadillas and tacos. Their combinations of ingredients are quite ingenious."
 
     def optionally_get_nonneural_response(self, history: List[str]):
         """

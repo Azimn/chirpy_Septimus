@@ -33,7 +33,7 @@ class CommentOnFavoriteTypeTreelet(Treelet):
             text = custom_question
         # things that are subclassable, e.g. cheese.
         elif is_subclassable(cur_food.name.lower()):
-            text = f"What type of {cur_food.talkable_name} do you like the most?"
+            text = f"What variety of {cur_food.talkable_name} do you particularly favour?"
         else:
             return None
 
@@ -81,12 +81,12 @@ class CommentOnFavoriteTypeTreelet(Treelet):
                 response = response.replace('!', '.').split('.')[0] + '.' # only take one sentence
 
             custom_question_answer = get_custom_question_answer(cur_food)
-            text = f"{response} Personally, when it comes to {cur_talkable_food}, I really like {custom_question_answer}."
+            text = f"{response} As for my own taste in {cur_talkable_food}, I favour {custom_question_answer}."
         else:
             # sample another of the same type
             entity = self.rg.state_manager.current_state.entity_tracker.cur_entity
             other_type = sample_from_type(cur_food)
-            text = f"That totally makes sense! I also really enjoy {user_answer}. Personally, I really like {other_type}."
+            text = f"A perfectly reasonable choice! I enjoy {user_answer} myself, though I have a particular fondness for {other_type}."
 
         return ResponseGeneratorResult(text=text, priority=priority,
                                        needs_prompt=False, state=state,

@@ -21,15 +21,15 @@ from chirpy.core.response_generator.neural_helpers import get_random_fallback_ne
 logger = logging.getLogger('chirpylogger')
 
 # # If the user said an entity, and no other RGs respond
-ENT_ACKNOWLEDGE = ["Cool!", "Awesome!", "Interesting!", "Sounds good! "]
+ENT_ACKNOWLEDGE = ["Splendid!", "Excellent!", "Most interesting!", "Very good! "]
 #
 # # If the user didn't say an entity, e.g. "I don't know"
-NO_ENT_ACKNOWLEDGE = ["Oh ok. No problem! ", "No worries! ", "All right then. ", "Sure thing! "]
+NO_ENT_ACKNOWLEDGE = ["Very well. No matter! ", "No matter! ", "Very well then. ", "Certainly! "]
 
 
 ACKNOWLEDGE_AND_ASK_SECOND_QUESTION = [
-    "Oh OK! Speaking of {}, {}",
-    "All right then! On the subject of {}, {}",
+    "Indeed! Speaking of {}, {}",
+    "Very well. On the subject of {}, {}",
 ]
 
 
@@ -102,9 +102,9 @@ class HandleAnswerTreelet(Treelet):
         about_alexa = ""
         if WhatAboutYouTemplate().execute(utterance) is not None:
             if "What TV show are you watching right now?" in cur_state.history[-1]:
-                about_alexa = "I watched the office again. I've re-watched it so many times!"
+                about_alexa = "I find The Office an amusing study of human peculiarities. The behaviour of people in confined quarters is endlessly fascinating."
             elif "What did you eat for dinner last night?" in cur_state.history[-1]:
-                about_alexa = "I had some delicious spaghetti."
+                about_alexa = "I had a rather excellent plate of spaghetti."
             else:
                 about_alexa = self.choose(RESPONSE_TO_WHAT_ABOUT_YOU)
 

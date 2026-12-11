@@ -22,7 +22,7 @@ class AskFavoriteFoodTreelet(Treelet):
         """ Returns the response.
         :param **kwargs:
         """
-        return ResponseGeneratorResult(text="Sure! What's your favorite food?", priority=ResponsePriority.CAN_START,
+        return ResponseGeneratorResult(text="Certainly. Tell me, what is your favourite food?", priority=ResponsePriority.CAN_START,
                                        needs_prompt=False, state=State(),
                                        cur_entity=None,
                                        answer_type=AnswerType.QUESTION_SELFHANDLING,

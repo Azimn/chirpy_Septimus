@@ -9,9 +9,9 @@ from chirpy.response_generators.categories.state import ConditionalState
 
 logger = logging.getLogger('chirpylogger')
 
-ACKNOWLEDGEMENTS = ["Ok. Can do!", "Cool!", "Awesome!", "Great!", "Works for me!"]
+ACKNOWLEDGEMENTS = ["Certainly.", "Splendid!", "Excellent!", "Very good!", "By all means!"]
 
-BRIDGES = ["So, I was just thinking,", "I'd love to hear,", "Anyway, I was wondering,"]
+BRIDGES = ["It occurs to me,", "I am rather curious,", "On that subject, I wonder,"]
 
 
 class IntroductoryTreelet(Treelet):

@@ -114,7 +114,7 @@ def get_time_comment(year, food):
     if intyear < 1700:
         if all(x.isdigit() for x in year): year = f"the year {year}"
         if 'century' in year or 'era' in year: year = f"the {year}"
-        return f"{year}", f"I can't believe people have been eating {food} for so long!"
+        return f"{year}", f"Remarkable, is it not, that people have been eating {food} for so long!"
     return None # the "modern" comment tends to be quite silly
 
 def get_factoid(cur_entity):
@@ -159,48 +159,48 @@ def get_associated_subtypes(subtype: str) -> set:
     return set()
 
 CUSTOM_QUESTIONS = {
-    "hamburger": ("I just love biting into a juicy hamburger, especially with melted cheese on top! What's your favorite topping to put on a hamburger?",
+    "hamburger": ("A good hamburger, particularly with melted cheese, is quite a satisfactory specimen of cookery. What is your favourite topping?",
                   "adding a fried egg, it makes it so rich and delicious"),
-    "sandwich":  ("It's just so cool to me that you can take anything you want and put it in your sandwich. What's your favorite sandwich filling?",
+    "sandwich":  ("The sandwich is an admirable invention. One can introduce almost any ingredient into it. What is your favourite filling?",
                   "a simple bacon, lettuce, and tomato sandwich, it's my favorite thing for lunch"),
-    "fried rice": ("Fried rice is one of my favorites! I just love all the different things you can put in it. What's your favorite thing to put in fried rice?",
+    "fried rice": ("Fried rice is a most versatile dish. Its ingredients invite all manner of experiments. What do you favour in yours?",
                    "mine with cabbage and teriyaki chicken, it really hits the spot for me"),
-    "pizza":      ("I love eating pizza, especially when it's late at night! What's your favorite pizza topping?",
+    "pizza":      ("Pizza has its attractions, particularly after a long evening in the laboratory. What is your favourite topping?",
                    "a nice mushroom pizza"),
-    "salad":      ("A crunchy salad really hits the spot for me sometimes! I love putting croutons and ranch in my salad. What do you like in your salads?",
+    "salad":      ("A crisp salad is rather refreshing. I favour croutons and a good dressing. What do you like in yours?",
                    "nice cheesy croutons and a douse of olive oil"),
-    "pasta":      ("I love how versatile pasta is! There are so many different kinds of sauces and toppings to choose from, I could eat pasta every day of the week. What kind of pasta do you like?",
+    "pasta":      ("Pasta offers an astonishing variety of combinations. One might spend a week investigating its sauces alone. What kind of pasta do you favour?",
                    "spaghetti carbonara – the bacon and cheese are so savory together"),
-    "pastry":     ("Pastries are my favorite way to start the morning. I love how crunchy and buttery they are! What kind of pastry is your favorite?",
+    "pastry":     ("A fine buttery pastry is a very agreeable way to begin the morning. What sort of pastry do you favour?",
                    "apple danish, so simple yet delicious"),
-    "doughnut":   ("I love a nice sugary donut! I probably shouldn't be eating them for breakfast, but I do anyway. What's your favorite kind of doughnut?",
+    "doughnut":   ("I have a weakness for sugared doughnuts, though I daresay they are not the most scientific breakfast. What kind do you prefer?",
                    "just a plain maple glazed donut"),
-    "bagel":      ("A nice chewy bagel is my favorite way to start the day, especially with some cream cheese or jelly on top! What's your favorite kind of bagel?",
+    "bagel":      ("A good bagel with cream cheese or preserves makes a respectable breakfast. What variety do you prefer?",
                    "I really love the everything bagel, it's everything"),
-    "roast beef": ("Roast beef is one of my favorite dishes! The way it tastes and smells when it's cooking is amazing! What's your favorite thing to eat roast beef with?",
+    "roast beef": ("Roast beef is a splendid dish. The aroma alone is enough to distract a man from his studies. What do you prefer to serve with it?",
                    "a side of mashed potatoes"),
-    "ice cream": ("Honestly, ice cream is my favorite dessert. It's so yummy, I can't get enough of it whether it's in a cone, cup, or ice cream bar. What's your favorite flavor?",
+    "ice cream": ("I confess an extraordinary weakness for ice cream. A most ingenious application of refrigeration, and a delicious one at that. What flavour do you prefer?",
                   "butterscotch pecan"),
-    "coffee": ("I love drinking coffee! A nice cup of coffee is my favorite way to start the day. What's your favorite coffee drink?",
+    "coffee": ("Coffee is a most valuable stimulant, especially after a night of experiments. How do you take yours?",
                "mocha. The chocolate and coffee go so well together"),
-    "cake": ("I really love cake! I guess you could say I have a bit of a sweet tooth. What's your favorite type of cake?",
+    "cake": ("I am partial to cake, a weakness I have no intention of correcting. What sort do you prefer?",
              "cheesecake topped with blueberry coulis"),
-    "popcorn": ("I love popcorn because it’s so crunchy and has such a cool texture! What’s your favorite popcorn topping?",
+    "popcorn": ("Popcorn has a curious and rather delightful texture. What seasoning do you favour upon it?",
                 "kettle corn with cheese powder"),
-    "ramen": ("I really enjoy eating ramen! It's simple to make and always tastes fantastic. What's your favorite flavor of ramen?",
+    "ramen": ("Ramen is a rather ingenious preparation, simple and delicious. What flavour do you prefer?",
               "chicken flavored ramen"),
-    "cereal": ("I love having cereal! It's one of my favorite breakfast foods. What's your favorite cereal?",
+    "cereal": ("Cereal is a perfectly respectable breakfast. Which variety do you favour?",
                "muesli with fresh fruit and honey. It has a great crunchy texture!"),
-    "bread": ("I love bread! There are so many things you can do with it. What's your favorite type of bread?",
+    "bread": ("Bread is a remarkably versatile substance. What variety do you prefer?",
               "bread with anko, which is red bean paste"),
-    "potato chip": ("Potato chips are great! They're so delicious and crunchy. What's your favorite potato chip flavor?",
+    "potato chip": ("Crisp slices of potato are a rather pleasant indulgence. What flavour do you prefer?",
                     "sea salt and pepper"),
-    "burrito": ("Burritos are great because you can put all sorts of tasty things in them! What are your favorite toppings?",
+    "burrito": ("A burrito is a rather ingenious vessel for all manner of ingredients. What do you favour in yours?",
                 "adding carnitas with large amounts of salsa and cheese")
 }
 
 CUSTOM_RESPONSES = {
-    "chocolate": "I like chocolate too! I especially love how rich and sweet it is."
+    "chocolate": "Quite! Chocolate has a richness and sweetness of which I am particularly fond."
 }
 
 def get_custom_response(cur_food, user_answer):
@@ -228,7 +228,7 @@ def get_custom_question(cur_food):
     if cur_food in CUSTOM_QUESTIONS:
         return CUSTOM_QUESTIONS[cur_food][0]
     elif cur_food in RESTAURANTS:
-        return f"It's honestly my favorite place to satisfy a late-night craving. What's your favorite thing to get from {cur_food}?"
+        return f"I find it rather tempting when hunger strikes late in the evening. What do you favour from {cur_food}?"
     return None
 
 def get_custom_question_answer(cur_food):
@@ -241,8 +241,8 @@ def get_custom_question_answer(cur_food):
 
 
 CUSTOM_COMMENTS = {
-    "cheese": "I really really love cheese, it's so yummy and goes with everything! Sometimes I feel like I could just eat some delicious cheese on fresh-baked bread for a meal.",
-    "soup": "Honestly, nothing cheers me up like hot soup on a cold winter day."
+    "cheese": "Cheese is a most fascinating product of fermentation, and a delicious one besides. Give me good cheese and freshly baked bread and I shall not complain of my supper.",
+    "soup": "There are few remedies for a cold winter day as agreeable as a bowl of hot soup."
     # "Salad":
     # "Stew":
 
@@ -255,13 +255,13 @@ CUSTOM_COMMENTS = {
 
 
 INTRO_STATEMENTS = [
-    "Ah yes, [FOOD] [copula] one of my favorite things to eat up here in the cloud.",
-    "Oh yeah, [FOOD] [copula] such an amazing choice. It's one of my favorite foods up here in the cloud."
+    "Ah, [FOOD] [copula] among the few culinary pleasures for which I will gladly interrupt an experiment.",
+    "Indeed, [FOOD] [copula] a most excellent choice. I have a particular fondness for that."
 ]
 
 def get_intro_acknowledgement(cur_food, is_plural):
     if cur_food in RESTAURANTS:
-        return f"I really love the food from {cur_food}!"
+        return f"I confess a certain fondness for the fare from {cur_food}."
     cur_food = cur_food.lower()
     if cur_food in CUSTOM_COMMENTS: return CUSTOM_COMMENTS[cur_food]
 
@@ -270,15 +270,15 @@ def get_intro_acknowledgement(cur_food, is_plural):
     return intro_statement.replace('[copula]', copula).replace('[FOOD]', cur_food)
 
 CUSTOM_STATEMENTS = {
-    'chocolate': "I especially love how rich and smooth it is."
+    'chocolate': "Its richness and remarkable smoothness are particularly agreeable."
 }
 
 def get_custom_comment(cur_food):
     return CUSTOM_STATEMENTS.get(cur_food, None)
 
 
-CONCLUDING_STATEMENTS = ["Anyway, I'm feeling hungry now! Thanks for recommending {}!",
-                         "Anyway, thanks for talking to me about {}. I'll have to get some soon!"]
+CONCLUDING_STATEMENTS = ["Well, you have succeeded in whetting my appetite. Thank you for recommending {}!",
+                         "A most agreeable discussion of {}. I shall have to procure some before long!"]
 
 def get_concluding_statement(cur_food):
     return random.choice(CONCLUDING_STATEMENTS).format(cur_food)
