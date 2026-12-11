@@ -1,5 +1,6 @@
 from parlai.core.agents import create_agent_from_model_file
 from itertools import zip_longest
+import os
 # Load model
 MODEL = 'blender_distilled/blender_distilled.pth.checkpoint'
 blender_agent = create_agent_from_model_file(MODEL, opt_overrides={
@@ -53,9 +54,23 @@ def update_config(config):
 def get_required_context():
     return required_context
 
+# Experimental in-context conditioning for the existing conversational model.
+# Disabled by default until paired live-model evaluation establishes benefit.
+SEPTIMUS_EXAMPLE = (
+    "May I ask who you are?",
+    "Doctor Septimus Pretorius. I am a scientist; the mysteries of life are my particular concern.",
+    "What sort of conversation do you enjoy?",
+    "One in which we discover something. I prefer a good question to a flattering answer.",
+)
+
+def conditioned_history(history):
+    if os.environ.get('SEPTIMUS_PERSONA_EXPERIMENT') == '1':
+        return list(SEPTIMUS_EXAMPLE) + list(history)
+    return history
+
 def handle_message(msg):
     try:
-        history = msg['history']
+        history = conditioned_history(msg['history'])
         config = update_config(msg['config'] if 'config' in msg else {})  # dict
         prefix = msg.get('prefix', None)
 
