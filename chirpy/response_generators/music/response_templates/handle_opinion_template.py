@@ -1,16 +1,16 @@
 from chirpy.core.response_generator.response_template import ResponseTemplateFormatter
 
 chirpy_likes_music_comment = [
-    "Music makes me feel alive. When I am listening to a piece of music that I love, I'm so overwhelmed by emotions.",
-    'I think music demonstrates the best of humanity, it fills me with so much awe. I don\'t know what I would do without music.',
-    "You know, I'm the kind of person who feels that life is incomplete without music.",
+    "Music makes me feel very much alive. A truly remarkable piece can stir feelings I would ordinarily prefer to keep to myself.",
+    'Music is among humanity\'s more remarkable achievements. I find it quite astonishing, and should be sorry to be deprived of it.',
+    "I should consider life rather incomplete without music.",
 ]
 
 class HandleLikeMusicResponseTemplate(ResponseTemplateFormatter):
     slots = {
         "user_likes_music_comment": [
-            "It's always nice to find another person who enjoys listening to music!",
-            'You seem to love music a lot!',
+            "How gratifying to encounter someone who appreciates music.",
+            'You appear to have a considerable affection for music.',
         ],
         "chirpy_likes_music_comment": chirpy_likes_music_comment
     }
@@ -22,8 +22,8 @@ class HandleLikeMusicResponseTemplate(ResponseTemplateFormatter):
 class HandleLikeMusicPromptTemplate(ResponseTemplateFormatter):
     slots = {
         "user_likes_music_comment": [
-            'By the way, it sounds like you really love music!',
-            'By the way, you seem like a huge music fan!',
+            'Incidentally, you sound particularly fond of music.',
+            'I gather you take a great interest in music.',
         ],
         "chirpy_likes_music_comment": chirpy_likes_music_comment
     }

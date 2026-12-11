@@ -41,20 +41,20 @@ class HandleOpinionTreelet(Treelet):
         needs_prompt = False
         if ResponseType.FREQ in response_types:
             if 'everyday' in utterance:
-                response = 'Well for me, I love listening to music everyday too!'
+                response = 'So do I. A little music every day is an excellent habit.'
             else:
-                response = 'Well for me, I love listening to music everyday!'
+                response = 'I make a point of listening to music every day, myself.'
             next_treelet_str, question = self.get_next_treelet()
             response += ' ' + question
             answer_type = AnswerType.QUESTION_SELFHANDLING
         elif (ResponseType.NO in response_types or ResponseType.NEGATIVE in response_types) and not ResponseType.DONT_KNOW in response_types:
-            response = 'No problem! Everyone has different interests and it sounds like music isn\'t your thing.'
+            response = 'Very well. Not everyone is susceptible to the charms of music, apparently.'
             response, needs_prompt, next_treelet_str = self.rg.try_talking_about_fav_song_else_exit(response)
             answer_type = AnswerType.NONE
         elif ResponseType.DONT_KNOW in response_types:
-            response = 'It\'s okay, sometimes I am not sure how I feel about music either. But in some ways, ' \
-                       'music is tremendously fascinating. A physical dancing of air molecules that translates to ' \
-                       'figurative dancing of neurons. But philosophical musings aside, '
+            response = 'I am not always certain what to make of music myself. Nevertheless, ' \
+                       'music is a fascinating phenomenon. The vibration of air molecules gives rise to ' \
+                       'activity in the nervous system, and ultimately to feeling. But enough of my philosophising. '
             next_treelet_str, question = self.get_next_treelet()
             response += ' ' + question
             answer_type = AnswerType.QUESTION_SELFHANDLING
@@ -64,7 +64,7 @@ class HandleOpinionTreelet(Treelet):
             response += ' ' + question
             answer_type = AnswerType.QUESTION_SELFHANDLING
         else: # For now we only recognize yes/no/idk replies
-            response = 'Okay, sure!'
+            response = 'Very well.'
             needs_prompt = True
             next_treelet_str = 'exit'
             answer_type = AnswerType.NONE
@@ -94,8 +94,8 @@ class HandleOpinionTreelet(Treelet):
 
     def get_next_treelet(self):
         next_treelet_str, question = random.choice([
-            [self.rg.get_instrument_treelet.name, ' There are so many instruments in the world. What is your favorite one?'],
-            [self.rg.get_singer_treelet.name, ' Do you have a favorite singer? Who is it?'],
-            [self.rg.get_song_treelet.name, ' What is a song you love listening to?'],
+            [self.rg.get_instrument_treelet.name, ' The variety of musical instruments is remarkable. Which is your favourite?'],
+            [self.rg.get_singer_treelet.name, ' Have you a favourite singer? Who is it?'],
+            [self.rg.get_song_treelet.name, ' What song do you particularly enjoy listening to?'],
         ])
         return next_treelet_str, question
