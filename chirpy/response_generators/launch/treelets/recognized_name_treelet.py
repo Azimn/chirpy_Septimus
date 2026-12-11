@@ -15,10 +15,10 @@ from chirpy.core.smooth_handoffs import SmoothHandoff
 logger = logging.getLogger('chirpylogger')
 
 GREET_RETURNING_USER = [
-    "Great, it's nice to hear from you again, {}! You were so interesting the last time we talked.",
-    "Cool, it's nice to talk to you again, {}! You made me laugh the last time we chatted.",
-    "It's great to talk to you again today, {}. I enjoyed your company very much the last time we chatted.",
-    "It's nice to be in a conversation with you again, {}. I really liked listening to you. "
+    "Good to see you again, {}.",
+    "Welcome back, {}.",
+    "A pleasure to see you again, {}.",
+    "So we meet again, {}."
 ]
 
 class RecognizedNameTreelet(Treelet):
@@ -106,7 +106,7 @@ class RecognizedNameTreelet(Treelet):
                                                user_intent=user_intent))
 
         elif user_intent == UserIntent.no_without_name:
-            ASK_NAME_AFTER_WRONG = "Ah, my mistake. May I ask for your name?"
+            ASK_NAME_AFTER_WRONG = "My mistake. May I ask your name?"
             self.rg.reset_user_attributes()
             return ResponseGeneratorResult(text=ASK_NAME_AFTER_WRONG, priority=ResponsePriority.FORCE_START,
                                            needs_prompt=False, state=state, cur_entity=None,
@@ -117,7 +117,7 @@ class RecognizedNameTreelet(Treelet):
                                            )
 
         elif user_intent == UserIntent.no_with_name:
-            prefix = "Ah, thank you for correcting me. "
+            prefix = "Thank you for the correction. "
             if user_name is not None:
                 self.rg.reset_user_attributes()
                 self.rg.set_user_attribute('name', user_name)
@@ -141,9 +141,7 @@ class RecognizedNameTreelet(Treelet):
                                                    user_intent=user_intent))
 
         elif user_intent == UserIntent.why:
-            return ResponseGeneratorResult(text="Oh, I just want to get to know you! But if you'd prefer to stay "
-                                                "anonymous, that's no problem. So, do you mind telling me your "
-                                                "name?", priority=priority, needs_prompt=False,
+            return ResponseGeneratorResult(text="Merely a matter of courtesy. You needn't tell me if you'd rather not. What shall I call you?", priority=priority, needs_prompt=False,
                                            state=state, cur_entity=None,
                                            conditional_state=ConditionalState(
                                                prev_treelet_str=self.name,
@@ -151,7 +149,7 @@ class RecognizedNameTreelet(Treelet):
                                                user_intent=user_intent))
 
         elif user_intent == UserIntent.repeat:
-            return ResponseGeneratorResult(text="Ok! What's your name?", priority=priority,
+            return ResponseGeneratorResult(text="I was asking your name.", priority=priority,
                                            needs_prompt=False, state=state, cur_entity=None,
                                            conditional_state=ConditionalState(
                                                prev_treelet_str=self.name,
