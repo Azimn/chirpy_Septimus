@@ -62,7 +62,7 @@ class OneTurnHackResponseGenerator(ResponseGenerator):
             # Check for user correcting their name
         elif (my_name_slots and self.get_last_active_rg() and self.get_last_active_rg() != 'LAUNCH') or not_my_name_slots: # TODO: fold into utility
             logger.primary_info('User is attempting to correct name.')
-            response = "Oops, it sounds like I got your name wrong. I'm so sorry about that! I won't make that mistake again."
+            response = "My apologies. I seem to have mistaken your name."
             needs_prompt = True
             setattr(self.state_manager.user_attributes, 'name', None)
             setattr(self.state_manager.user_attributes, 'discussed_aliens', False)
@@ -97,10 +97,10 @@ class OneTurnHackResponseGenerator(ResponseGenerator):
 
         elif compliment_slots is not None and "not" not in utterance: # TODO: fold into utility
             logger.primary_info("User has praised Alexa")
-            response, needs_prompt = "Thank you, I'm so glad you feel that way! It's nice to know you're enjoying this conversation.", True
+            response, needs_prompt = "Thank you. That's rather kind of you.", True
 
         elif request_age_slots is not None: # TODO: fold into utility
-            response, needs_prompt = "It's hard to say since I don't have a real birthday!", True
+            response, needs_prompt = "Old enough to have acquired a few opinions of my own.", True
         # Check for user hesitating while trying to navigate to a topic
         elif nav_intent_output.pos_intent and nav_intent_output.pos_topic_is_hesitate and "depends on" not in utterance: # TODO: fold into utiltiy
             logger.primary_info('User has PositiveNavigationalIntent with topic=HESITATE, so asking them for topic again')
@@ -111,7 +111,7 @@ class OneTurnHackResponseGenerator(ResponseGenerator):
         elif nav_intent_output.pos_intent and nav_intent_output.pos_topic is None and not \
             (self.state_manager.last_state_active_rg in ['WIKI', 'NEWS'] and contains_phrase(utterance, {'tell'})): # TODO: fold into utility  (holding pattern)
             logger.primary_info('User has PositiveNavigationalIntent with topic=None, so ONE_TURN_HACK is responding with "What would you like to talk about?"')
-            response, needs_prompt = "Ok, I'd love to talk to you! What would you like to talk about?", False
+            response, needs_prompt = "Certainly. What have you in mind?", False
 
         # Otherwise return empty
         else:
