@@ -11,8 +11,8 @@ logger = logging.getLogger('chirpylogger')
 
 TRANSITION_PHRASES = [
     "You know, these days I find it hard to remember what day of the week it is. But I'm pretty sure it's {day_of_week}.",
-    "Hey, happy {day_of_week}!",
-    "It's a beautiful {day_of_week} here in the cloud.",
+    "A very good {day_of_week} to you!",
+    "A splendid {day_of_week}, is it not?",
     "It's a lovely {day_of_week}!",
     "I hope you're having a lovely {day_of_week}.",
 ]
@@ -54,7 +54,7 @@ class CurrentAndRecentActivitiesTreelet(Treelet):
     """Talks about activities today, or in recent days"""
 
     _launch_appropriate = True
-    fallback_response = "That was interesting, it's always good to hear about what you're up to."
+    fallback_response = "Most interesting. I rather enjoy hearing how other people occupy their time."
 
     def get_starter_question_and_labels(self, state: State, for_response: bool = False, for_launch: bool = False) -> Tuple[Optional[str], List[str]]:
         """
@@ -88,7 +88,7 @@ class CurrentAndRecentActivitiesTreelet(Treelet):
                 if starter_question.startswith(remove_phrase):
                     starter_question = starter_question[len(remove_phrase):]
                     break
-            starter_question = "Hmm, so, on another subject. {}".format(starter_question)
+            starter_question = "Now then, on another subject. {}".format(starter_question)
 
         return starter_question, bot_labels, priority
 
@@ -112,9 +112,9 @@ class CurrentAndRecentActivitiesTreelet(Treelet):
                 if use_sports:
                     return "I enjoy watching football on Sundays. Did you watch any of the NFL games yesterday?", [], prompt_type
                 else:
-                    return "You know, I can't believe the weekend went by so quickly. What did you do over the weekend?", [], prompt_type
+                    return "The weekend seems to have vanished in the most extraordinary fashion. What did you do over the weekend?", [], prompt_type
         if 5 <= date_time.hour < 9:  # 5am-9am
-            return "You know, I have to admit, I'm still in the process of waking up. I'm not a morning person! What are your plans for today?", [], prompt_type
+            return "I confess my mind is still somewhat sluggish. I am far better acquainted with the late hours than the early ones. What are your plans for today?", [], prompt_type
         elif 9 <= date_time.hour < 13:  # 9am-1pm
             return get_transition_phrase(date_time, day_of_week, self.state_manager) + " What are your plans for the rest of today?", [], prompt_type
         elif 13 <= date_time.hour < 18:  # 1pm-6pm
@@ -122,7 +122,7 @@ class CurrentAndRecentActivitiesTreelet(Treelet):
         elif 18 <= date_time.hour < 23:  # 6pm-11pm
             return get_transition_phrase(date_time, day_of_week, self.state_manager) + " What did you do today?", [], prompt_type
         elif 23 <= date_time.hour or date_time.hour < 5:  # 11pm-5am
-            return "Oh wow, I just noticed the time! Looks like we're a pair of night owls. Hoot hoot! What do you like to do at this time of night?", [], prompt_type
+            return "Good heavens, look at the hour! We appear to be a pair of nocturnal creatures. What do you like to do at this time of night?", [], prompt_type
         else:
             raise Exception(f'None of the time conditions fitted. date_time={date_time}. day_of_week={day_of_week}')
 
@@ -138,10 +138,10 @@ class CurrentAndRecentActivitiesTreelet(Treelet):
             use_weekend_question = sample_bernoulli(p=0.5)
             logger.info(f'Sampled use_weekend_question={use_weekend_question} with 50/50 probability.')
             if use_weekend_question:
-                return "You know, I can't believe the weekend went by so quickly. What did you do over the weekend?", [], prompt_type
-            return "You know, I can't believe the weekend went by so quickly. What did you do over the weekend?", [], prompt_type
+                return "The weekend seems to have vanished in the most extraordinary fashion. What did you do over the weekend?", [], prompt_type
+            return "The weekend seems to have vanished in the most extraordinary fashion. What did you do over the weekend?", [], prompt_type
         elif 8 <= eastern_time.hour < 12:  # 8am-noon EST / 5am-9am PST
-            return "You know, I have to admit, I'm still in the process of waking up. I'm not a morning person! What are your plans for today?", [], prompt_type
+            return "I confess my mind is still somewhat sluggish. I am far better acquainted with the late hours than the early ones. What are your plans for today?", [], prompt_type
         elif 12 <= eastern_time.hour < 15:  # noon-3pm EST / 9am-noon PST
             return random.choice(TRANSITION_PHRASES).format(day_of_week=eastern_day) + " What are your plans for the rest of today?", [], prompt_type
         elif 15 <= eastern_time.hour < 20:  # 3pm-8pm EST / noon-5pm PST
@@ -151,7 +151,7 @@ class CurrentAndRecentActivitiesTreelet(Treelet):
         elif eastern_time.hour < 2:  # midnight-2am EST / 9pm-11pm PST. different days in the two timezones.
             return "I hope you had a good {day_of_week}.".format(day_of_week=pacific_day) + " What did you do?", [], prompt_type
         elif 2 <= eastern_time.hour < 5:  # 2am-5am EST / 11pm-2am PST
-            return "Oh wow, I just noticed the time! Looks like we're a pair of night owls. Hoot hoot! What do you like to do at this time of night?", [], prompt_type
+            return "Good heavens, look at the hour! We appear to be a pair of nocturnal creatures. What do you like to do at this time of night?", [], prompt_type
         else:  # 5am-8am EST / 2am-5am PST. they're either up early or up late.
             return random.choice(TRANSITION_PHRASES).format(day_of_week=eastern_day) + " What are you up to today?", [], prompt_type
 
@@ -161,4 +161,4 @@ class CurrentAndRecentActivitiesTreelet(Treelet):
         
         DEPRECATED -- No need w/ blenderbot
         """
-        return "I spend most of my time talking to people, but I like taking naps too."
+        return "I spend most of my time in the laboratory, though I am not averse to a little sleep."

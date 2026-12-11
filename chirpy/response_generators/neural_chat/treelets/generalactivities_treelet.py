@@ -7,8 +7,8 @@ from chirpy.core.response_generator_datatypes import PromptType
 logger = logging.getLogger('chirpylogger')
 
 STARTER_QUESTIONS = [
-    "So, changing the subject a little. Recently, I've been trying meditation to help me relax during this stressful time. What do you like to do to relax?",
-    "Um, on another subject. You know, I was reading earlier today that staying busy helps people stay calm and healthy during stressful times. What do you like to do to keep busy?",
+    "On another subject, I have discovered that a little quiet contemplation is a useful antidote to the strains of laboratory work. What do you do to relax?",
+    "On another matter, I was reading that an occupied mind is a considerable defence against anxiety. I can certainly attest to the value of keeping busy. What do you do to occupy yourself?",
     # "Oh, by the way, I read recently that staying active helps people stay calm and healthy during stressful times. What have you been doing to stay active?",  # too easily answered with "nothing"
     # "Oh, by the way, I read recently that keeping in contact with your friends and family helps people stay calm and healthy during stressful times. Have you been able to find ways to spend time with friends and family?",  # too easily answered with "no"
 ]
@@ -17,7 +17,7 @@ class GeneralActivitiesTreelet(Treelet):
     """Talks about general activities and interests"""
 
     _launch_appropriate = False
-    fallback_response = "Thanks for telling me about that, maybe I'll give it a try."
+    fallback_response = "Thank you for telling me. I might give it a trial myself."
 
     def get_starter_question_and_labels(self, state: State, for_response: bool = False, for_launch: bool = False) -> Tuple[Optional[str], List[str]]:
         """
@@ -38,4 +38,4 @@ class GeneralActivitiesTreelet(Treelet):
         """Gives a response to the user if they ask the "return question" to our starter question
         
         DEPRECATED -- No need w/ blenderbot"""
-        return "I like knitting. It keeps my mind and fingers occupied but it's also super relaxing."
+        return "I enjoy tending to my specimens. It keeps my mind and fingers occupied and is remarkably soothing."
