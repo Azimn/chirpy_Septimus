@@ -16,19 +16,13 @@ from chirpy.response_generators.closing_confirmation.state import *
 
 logger = logging.getLogger('chirpylogger')
 
-CLOSING_COMPLIMENTS = [
-    "It's been so nice to talk to you, you're so easy to talk to.",
-    "I've enjoyed our conversation, you're a wonderful conversationalist!",
-    "It's been a pleasure to talk to you, you're a really great listener."
-]
-
-CLOSING_CONFIRMATION_QUESTION = ["I'm hearing that you want to end this conversation. Is that correct?",
-                                 "If I'm understanding correctly, you'd like to end this conversation. Is that right?",
-                                 "Are you saying that you'd like to stop talking for now?"]
-CLOSING_CONFIRMATION_CONTINUE = ["Ok! I'm happy you want to keep talking with me",
-                                 "Great! I'd like to keep talking to you, too",
-                                 "Sounds good! Let's keep chatting",
-                                 "I'd love to talk some more!"]
+CLOSING_CONFIRMATION_QUESTION = ["Shall we leave it there?",
+                                 "Are you wishing to end our conversation?",
+                                 "Would you prefer to stop for now?"]
+CLOSING_CONFIRMATION_CONTINUE = ["Very well. We can continue.",
+                                 "Certainly. What else is on your mind?",
+                                 "As you wish.",
+                                 "By all means, let us continue."]
 
 CLOSING_CONFIRMATION_STOP = 'Ok I will stop'
 CLOSING_MEDIUM_CONFIDENCE_THRESHOLD = 0.85
@@ -67,7 +61,7 @@ class ClosingConfirmationResponseGenerator(ResponseGenerator):
 
     @staticmethod
     def get_closing_confirmation():
-        return f"Alright, {random.choice(CLOSING_COMPLIMENTS)} {random.choice(CLOSING_CONFIRMATION_QUESTION)}"
+        return random.choice(CLOSING_CONFIRMATION_QUESTION)
 
     def handle_custom_activation_checks(self):
         state = self.get_current_rg_state()
