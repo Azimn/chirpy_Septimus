@@ -38,14 +38,14 @@ class GetInstrumentTreelet(Treelet):
             else:
                 response = ''
             if entity is None:
-                response += f'Say, I really wish I can learn to play it one day. It seems like a great instrument.'
+                response += f'I should rather like to learn to play it someday. It strikes me as a splendid instrument.'
             else:
-                response += f'Say, I really wish I can learn to play the {entity.name} one day. It seems like a great instrument.'
+                response += f'I should rather like to learn to play the {entity.name} someday. A splendid instrument, I think.'
             next_treelet_str, question = self.get_next_treelet()
             response += ' ' + question
         else:
             if entity:
-                response = f'The {entity.name} is a really fascinating instrument!'
+                response = f'The {entity.name} is a fascinating instrument in its own right!'
                 tils = get_til_title(entity.name)
                 if len(tils):
                     logger.primary_info(f'Found TILs {tils}')
@@ -54,7 +54,7 @@ class GetInstrumentTreelet(Treelet):
                     next_treelet_str = self.name
                     just_used_til = True
                 else:
-                    response += ' I wish I can learn to play it one day.'
+                    response += ' I should like to learn to play it someday.'
                     next_treelet_str, question = self.get_next_treelet()
                     response += ' ' + question
             elif any(i in response_types for i in [
@@ -62,13 +62,13 @@ class GetInstrumentTreelet(Treelet):
                     ResponseType.DONT_KNOW,
                     ResponseType.NOTHING,
                 ]):
-                response = 'It\'s alright, I think most people don\'t have a favorite instrument either. Maybe we can discuss another topic.'
+                response = 'No matter. I doubt most people have a favourite instrument. Perhaps we might discuss something else.'
                 next_treelet_str, question = self.get_next_treelet()
                 response += ' ' + question
 
         # Fallback if all else fails
         if response is None:
-            response = 'I don\'t seem to recognize that instrument, maybe I need to go back to music class. Let\'s talk about something else then.'
+            response = 'I confess I do not recognise that instrument. Evidently my musical education was incomplete. Shall we discuss something else instead?'
             next_treelet_str, question = self.get_next_treelet()
             response += ' ' + question
 
@@ -85,7 +85,7 @@ class GetInstrumentTreelet(Treelet):
         just_used_til = False
         if entity:
 
-            prompt_text = f'It\'s interesting that you mentioned the {entity.name}.'
+            prompt_text = f'Curious that you should mention the {entity.name}.'
 
             tils = get_til_title(entity.name)
             if len(tils):
@@ -94,7 +94,7 @@ class GetInstrumentTreelet(Treelet):
                 next_treelet_str = self.name
                 just_used_til = True
             else:
-                prompt_text += ' I wish I can learn to play it one day.'
+                prompt_text += ' I should like to learn to play it someday.'
                 next_treelet_str, question = self.get_next_treelet()
                 prompt_text += ' ' + question
             prompt_type = PromptType.CURRENT_TOPIC
@@ -121,7 +121,7 @@ class GetInstrumentTreelet(Treelet):
 
     def get_next_treelet(self):
         next_treelet_str, question = random.choice([
-            [self.rg.get_singer_treelet.name, ' How about musicians! Who is your favorite musician or band?'],
-            [self.rg.get_song_treelet.name, ' How about songs! What is a favorite song you always listen to?'],
+            [self.rg.get_singer_treelet.name, ' As for musicians, whom do you particularly admire, whether a soloist or a band?'],
+            [self.rg.get_song_treelet.name, ' And songs? Is there one to which you return particularly often?'],
         ])
         return next_treelet_str, question
