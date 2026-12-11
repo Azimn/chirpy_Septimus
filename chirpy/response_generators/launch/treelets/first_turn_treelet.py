@@ -5,8 +5,8 @@ from chirpy.core.response_generator.treelet import Treelet
 import os
 
 # so we can instantly tell if it's a dev conversation (:p)
-LAUNCH_PHRASE_MAINLINE = "Hi, this is an Alexa Prize Socialbot. I'd love to get to know you a bit better before we chat! Is it all right if I ask for your name?"
-LAUNCH_PHRASE_DEV = "Hi, this is an Alexa Prize Socialbot. I'd like to get to know you a bit better before we chat! Is it all right if I ask for your name?"
+LAUNCH_PHRASE_MAINLINE = "Good day. I am Doctor Septimus Pretorius. May I ask your name?"
+LAUNCH_PHRASE_DEV = "Hello. Doctor Septimus Pretorius. May I ask your name?"
 
 
 class FirstTurnTreelet(Treelet):
@@ -17,7 +17,7 @@ class FirstTurnTreelet(Treelet):
         pipeline = os.environ.get('PIPELINE')
         user_name = self.rg.get_user_attribute('name', None)
         if user_name is not None:
-            launch_phrase = f"Hi, this is an Alexa Prize Socialbot. I believe we may have met before. Are you {user_name}?"
+            launch_phrase = f"Doctor Septimus Pretorius, at your service. I believe we have met before. Are you {user_name}?"
             return ResponseGeneratorResult(text=launch_phrase, priority=priority, needs_prompt=False,
                                            state=state, cur_entity=None,
                                            conditional_state=ConditionalState(
