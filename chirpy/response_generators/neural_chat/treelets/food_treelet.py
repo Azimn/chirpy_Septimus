@@ -54,7 +54,7 @@ NON_TIME_SENSITIVE_STARTER_QUESTIONS = [
     "A good meal can have a remarkable effect upon one's spirits. What food invariably improves your mood?",
 ]
 
-HAVENT_EATEN_RESPONSE = "Good heavens! I hope you find something agreeable to eat before long. In the meantime, tell me about a meal you particularly enjoy."
+HAVENT_EATEN_RESPONSE = "Good heavens! I hope you find something agreeable to eat before long. In the meantime, would you tell me about a meal you particularly enjoy?"
 
 HAVENT_EATEN_PHRASES = [
     "i (haven't|didn't|don't|have not|did not|do not)( (had|have|eaten|eat))?",
