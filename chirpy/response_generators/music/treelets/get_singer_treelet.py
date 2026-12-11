@@ -38,9 +38,9 @@ class GetSingerTreelet(Treelet):
             cur_singer_str = re.sub(r'\(.*?\)', '', cur_singer_str)
             response = self.choose(templates.compliment_user_musician_choice())
             if WikiEntityInterface.is_in_entity_group(cur_singer_ent, ENTITY_GROUPS_FOR_EXPECTED_TYPE.musical_group):
-                response += f' {cur_singer_str} is definitely a great group!'
+                response += f' {cur_singer_str} is a group of considerable talent!'
             else:
-                response += f' {cur_singer_str} is definitely a great musician!'
+                response += f' {cur_singer_str} is a musician of considerable talent!'
             tils = get_til_title(cur_singer_ent.name)
             if len(tils):
                 logger.primary_info(f'Found TILs {tils}')
@@ -57,7 +57,7 @@ class GetSingerTreelet(Treelet):
                 ResponseType.NOTHING,
                 ResponseType.NEGATIVE,
             ]):
-            response = 'Yeah it can be hard to pick a particular musician when there are so many. How about a favorite song? Do you have a song you really like?'
+            response = 'One need not choose a single musician from so many. What about a favourite song? Is there one you particularly enjoy?'
             next_treelet_str = self.rg.get_song_treelet.name
         else:
             # Try to parse singer name from utterance
@@ -68,9 +68,9 @@ class GetSingerTreelet(Treelet):
                 response = self.choose(templates.compliment_user_musician_choice())
                 if cur_singer_ent:
                     if WikiEntityInterface.is_in_entity_group(cur_singer_ent, ENTITY_GROUPS_FOR_EXPECTED_TYPE.musical_group):
-                        response += f' {cur_singer_str} is a great band!'
+                        response += f' {cur_singer_str} is a rather accomplished band!'
                     else:
-                        response += f' {cur_singer_str} is a great musician!'
+                        response += f' {cur_singer_str} is a rather accomplished musician!'
                     tils = get_til_title(cur_singer_ent.name)
                     if len(tils):
                         logger.primary_info(f'Found TILs {tils}')
@@ -84,10 +84,10 @@ class GetSingerTreelet(Treelet):
                         response += ' ' + singer_comment
                         next_treelet_str = self.rg.ask_song_treelet.name
                 else:
-                    response += f' I love {cur_singer_str} too!'
+                    response += f' I have some appreciation for {cur_singer_str} myself!'
                     singer_comment, genre = self.comment_singer(cur_singer_str)
                     if genre is None:
-                        response = 'Oh I don\'t seem to recognize that artist, I definitely need to get out more. How about a favorite song? Do you have a song you really like?'
+                        response = 'I confess I do not recognise that artist. My musical knowledge has its limits. What about a favourite song? Is there one you particularly enjoy?'
                         next_treelet_str = self.rg.get_song_treelet.name
                     else:
                         response += ' ' + singer_comment
@@ -95,7 +95,7 @@ class GetSingerTreelet(Treelet):
 
         # Fallback if all else fails
         if response is None:
-            response = 'Oh I don\'t seem to recognize that artist, I definitely need to get out more. How about a favorite song? Do you have a song you really like?'
+            response = 'I confess I do not recognise that artist. My musical knowledge has its limits. What about a favourite song? Is there one you particularly enjoy?'
             next_treelet_str = self.rg.get_song_treelet.name
 
         conditional_state = ConditionalState(prev_treelet_str=self.name,
@@ -117,7 +117,7 @@ class GetSingerTreelet(Treelet):
         if cur_singer_ent:
             cur_singer_str = cur_singer_ent.talkable_name
             cur_singer_str = re.sub(r'\(.*?\)', '', cur_singer_str)
-            prompt_text = f'I love that you brought up {cur_singer_str}.'
+            prompt_text = f'I am rather pleased you mentioned {cur_singer_str}.'
 
             tils = get_til_title(cur_singer_ent.name)
             if len(tils):
@@ -162,10 +162,10 @@ class GetSingerTreelet(Treelet):
         genre = self.rg.get_singer_genre(singer_name)
         if genre:
             return self.choose([
-                f'{singer_name} does really fabulous {genre} songs right?',
-                f'The {genre} songs by {singer_name} are really good right?',
+                f'{singer_name} has a remarkable gift for {genre}, would you agree?',
+                f'The {genre} songs by {singer_name} are particularly fine, are they not?',
             ]), genre
         return self.choose([
-            f'{singer_name} does really nice songs right?',
-            f'{singer_name} has some really good tunes right?',
+            f'{singer_name} has produced some rather fine songs, would you agree?',
+            f'{singer_name} has some quite memorable tunes, do you not think?',
         ]), genre
