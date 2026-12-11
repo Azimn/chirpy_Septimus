@@ -10,18 +10,18 @@ from chirpy.response_generators.launch.launch_helpers import *
 logger = logging.getLogger('chirpylogger')
 
 GREET_WITH_NAME = [
-    "Well it's nice to meet you, {}! I'm excited to chat with you today.",
-    "Nice to meet you, {}! I'm looking forward to chatting with you today.",
-    "Glad to meet you, {}! I appreciate you taking the time to chat with me today.",
+    "A pleasure, {}.",
+    "How do you do, {}?",
+    "Very pleased to make your acquaintance, {}.",
 ]
 GREET_WITHOUT_NAME = [
-    "Great to meet you! Let's get to chatting!",
-    "Nice to meet you! Let's get started!",
-    "Glad to meet you! Let's get chatting!",
+    "Very well. Introductions can wait.",
+    "Never mind the formalities.",
+    "No matter. We can dispense with introductions.",
 ]
-ASK_NAME_AGAIN = "Sorry, I didn't catch your name. Would you mind repeating it?"
-ASK_NAME_FIRST_TIME = "Ok, great! What's your name?"
-MOVING_ON = "No problem. Let's move on!"
+ASK_NAME_AGAIN = "Forgive me, I didn't catch your name. Would you repeat it?"
+ASK_NAME_FIRST_TIME = "And your name?"
+MOVING_ON = "Of course. We can dispense with introductions."
 
 class HandleNameTreelet(Treelet):
     name = "launch_handle_name_treelet"
@@ -136,8 +136,8 @@ class HandleNameTreelet(Treelet):
                                            )
 
         elif user_intent == UserIntent.why:
-            return ResponseGeneratorResult(text="Oh, I just want to get to know you! But if you'd prefer to stay "
-                                                "anonymous, that's no problem. So, do you mind telling me your "
+            return ResponseGeneratorResult(text="Merely a matter of courtesy. If you prefer to remain "
+                                                "anonymous, I shall respect that. May I ask your "
                                                 "name?", priority=priority, needs_prompt=False,
                                            state=state, cur_entity=None,
                                            conditional_state=ConditionalState(
@@ -146,7 +146,7 @@ class HandleNameTreelet(Treelet):
                                                user_intent=user_intent))
 
         elif user_intent == UserIntent.repeat:
-            return ResponseGeneratorResult(text="Ok! What's your name?", priority=priority,
+            return ResponseGeneratorResult(text="I was asking your name.", priority=priority,
                                            needs_prompt=False, state=state, cur_entity=None,
                                            conditional_state=ConditionalState(next_treelet_str=self.rg.handle_name_treelet.name,
                                                                               user_intent=user_intent))
