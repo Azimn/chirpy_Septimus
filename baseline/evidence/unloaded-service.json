@@ -1,0 +1,37 @@
+{
+  "mode": "probe",
+  "python": "3.7.16",
+  "status": "blocked",
+  "quality_parity_verified": false,
+  "checkpoint_authenticity_verified": false,
+  "services": {
+    "question": {
+      "ok": false,
+      "error": "URLError"
+    },
+    "dialogact": {
+      "ok": false,
+      "error": "URLError"
+    },
+    "corenlp": {
+      "ok": false,
+      "error": "URLError"
+    },
+    "stanfordnlp": {
+      "ok": false,
+      "error": "URLError"
+    },
+    "gpt2ed": {
+      "ok": false,
+      "error": "URLError"
+    },
+    "g2p": {
+      "ok": false,
+      "error": "URLError"
+    },
+    "blenderbot": {
+      "ok": false,
+      "error": "ValueError"
+    }
+  }
+}

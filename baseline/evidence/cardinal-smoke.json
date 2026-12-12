@@ -1,0 +1,106 @@
+{
+  "mode": "smoke",
+  "python": "3.7.16",
+  "status": "diagnostic_only",
+  "quality_parity_verified": false,
+  "checkpoint_authenticity_verified": false,
+  "stage": "cardinal",
+  "cardinal": {
+    "turns": [
+      {
+        "turn": 0,
+        "user": "",
+        "response": "Hi, this is an Alexa Prize Socialbot. I'd like to get to know you a bit better before we chat! Is it all right if I ask for your name?",
+        "end": false,
+        "generator": "LAUNCH",
+        "prompt": null,
+        "history_matches": true,
+        "elapsed_ms": 31
+      },
+      {
+        "turn": 1,
+        "user": "yes",
+        "response": "Ok, great! What's your name?",
+        "end": false,
+        "generator": "LAUNCH",
+        "prompt": null,
+        "history_matches": true,
+        "elapsed_ms": 261
+      },
+      {
+        "turn": 2,
+        "user": "my name is sam",
+        "response": "Nice to meet you, sam! I'm looking forward to chatting with you today. So, I think one of the best ways to get to know a person is via their stomach. What's one of your favorite things to eat?",
+        "end": false,
+        "generator": "LAUNCH",
+        "prompt": "NEURAL_CHAT",
+        "history_matches": true,
+        "elapsed_ms": 94
+      },
+      {
+        "turn": 3,
+        "user": "i have been learning to draw",
+        "response": "I enjoyed hearing about that. Food is one of life's great pleasures! So What's one of your favorite TV shows?",
+        "end": false,
+        "generator": "NEURAL_CHAT",
+        "prompt": "CATEGORIES",
+        "history_matches": true,
+        "elapsed_ms": 107
+      },
+      {
+        "turn": 4,
+        "user": "mostly trees in my garden",
+        "response": "Sorry, I'm not sure how to answer that. There's actually something else I wanted to ask you about, If you could meet any famous person, who would it be?",
+        "end": false,
+        "generator": "FALLBACK",
+        "prompt": "CATEGORIES",
+        "history_matches": true,
+        "elapsed_ms": 90
+      },
+      {
+        "turn": 5,
+        "user": "i need to go",
+        "response": "Sorry, I'm not sure how to answer that. Anyway, um, on another subject. What's one of your favorite places you've ever been?",
+        "end": false,
+        "generator": "FALLBACK",
+        "prompt": "CATEGORIES",
+        "history_matches": true,
+        "elapsed_ms": 84
+      },
+      {
+        "turn": 6,
+        "user": "yes",
+        "response": "Yeah! Hmm, so, on another topic. I think one of the best ways to get to know a person is via their stomach. What's one of your favorite things to eat?",
+        "end": false,
+        "generator": "CATEGORIES",
+        "prompt": "NEURAL_CHAT",
+        "history_matches": true,
+        "elapsed_ms": 62
+      },
+      {
+        "turn": 7,
+        "user": "stop",
+        "response": null,
+        "end": true,
+        "generator": null,
+        "prompt": null,
+        "history_matches": true,
+        "elapsed_ms": 5
+      }
+    ],
+    "status": "diagnostic_only",
+    "stage": "LocalAgent",
+    "failures": {
+      "callables.py#78": 33,
+      "invalid beams": 6,
+      "question.py#75": 6,
+      "util.py#225": 5,
+      "callables.py#229": 1,
+      "dialog_manager.py#382": 1
+    },
+    "beam_counts": [],
+    "model_requests": 6,
+    "turns_with_beams": 0,
+    "commit": "a43f0cf3cc21c406a4acd60428d53c44c15f5947"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "corenlp": "openchirpy/corenlp@sha256:7650619b4288023dfec3491c1974f473468390ffbaa144ffb20ebecb9fb989dc",
+  "dialogact": "openchirpy/dialogact@sha256:0c6b3649fd457cb123ec0c500f41f9b6c2b1a27c2546c0daf2387d310e857487",
+  "g2p": "openchirpy/g2p@sha256:c4c07d3eb6dd4ddede0bb270176e011a254ce9175435ca2e8a68af6e0b9a646a",
+  "gpt2ed": "openchirpy/gpt2ed@sha256:cd5c2bfdcd41ac34cf99276c21ad8c25c912bda2a003e04baaed1d482c403c11",
+  "question": "openchirpy/questionclassifier@sha256:106d18a64b1680d98884eb22fdc25ccf62e045ab0c98b3f0efb88ac8139995f0",
+  "stanfordnlp": "openchirpy/stanfordnlp@sha256:93ae67f4f4edf0e775ea60fc912a0d20b1af14e9ba65d4eb56407ebf08e8480c"
+}
