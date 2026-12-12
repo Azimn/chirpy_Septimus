@@ -23,9 +23,9 @@ class HandoffTreelet(Treelet):
     def get_response(self, priority=ResponsePriority.STRONG_CONTINUE, **kwargs):
         state, utterance, response_types = self.get_state_utterance_response_types()
         response = self.choose([
-            'That\'s great!',
-            'Awesome!',
-            'Cool!',
+            'Splendid!',
+            'Excellent!',
+            'Very good.',
         ])
 
         cur_song_ent, cur_singer_ent = self.get_music_entity()
@@ -43,32 +43,32 @@ class HandoffTreelet(Treelet):
              ResponseType.NO in response_types or \
              ResponseType.DONT_KNOW in response_types:
             response = self.choose([
-                'It\'s okay!',
-                'Don\'t worry about it!',
+                'No matter.',
+                'Think nothing of it.',
             ])
         elif ResponseType.POSITIVE in response_types or \
              ResponseType.YES in response_types:
             response = self.choose([
-                'I know, right?',
-                "It's great that you do!",
+                'Quite so.',
+                "I am pleased that you do.",
             ])
         elif ResponseType.QUESTION in response_types:
             response = self.choose([
-                'Oh I\'m not too sure about that.',
-                'Ah I\'m not sure, I\'ll need to check about that.',
-                'Oh hmm, I\'m not too sure about that.',
-                'Oh dear I don\'t know, I\'ll need to find out.',
+                'I am not certain of that.',
+                'I should have to look into that.',
+                'Hmm. I cannot say with certainty.',
+                'Confound it, I do not know. I shall have to find out.',
             ])
         elif ResponseType.OPINION in response_types:
             response = self.choose([
-                'Yeah I totally agree with that!',
-                'Me too!',
-                'Absolutely!',
+                'On that point we agree.',
+                'As do I.',
+                'Quite decidedly.',
             ])
         elif state.just_used_til:
             response = self.choose([
-                'I thought that was an interesting tidbit!',
-                'I hope you found that interesting!',
+                'I found that detail rather intriguing.',
+                'I thought it might interest you.',
             ])
 
         response, needs_prompt, next_treelet_str = self.rg.try_talking_about_fav_song_else_exit(response)
