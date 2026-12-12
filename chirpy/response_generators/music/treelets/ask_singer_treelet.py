@@ -14,10 +14,10 @@ logger = logging.getLogger('chirpylogger')
 
 def process_til(til):
     return random.choice([
-        f'I found out that {til}. Isn\'t that interesting?',
-        f'I learned that {til}. What do you think about that?',
-        f'Did you know that {til}?',
-        f'I just found out the other day that {til}. Isn\'t that fascinating? What do you think?',
+        f'I came across the fact that {til}. Rather interesting, is it not?',
+        f'I discovered that {til}. What do you make of that?',
+        f'Were you aware that {til}?',
+        f'Only recently I learned that {til}. Fascinating, is it not? What do you think?',
     ])
 
 
@@ -61,10 +61,10 @@ class AskSingerTreelet(Treelet):
                 if next_song != cur_song_str:
                     break
             if next_song:
-                response = f'Oh I really love {next_song} by {cur_singer_str} too! Do you like it as well?'
+                response = f'I am particularly fond of {next_song} by {cur_singer_str} as well. Do you care for it?'
                 next_treelet_str = self.rg.handoff_treelet.name
             else:
-                response = f'{cur_singer_str} seems to be really talented! Do you like any other songs by {cur_singer_str}?'
+                response = f'{cur_singer_str} appears to have considerable talent. Are there any other songs by {cur_singer_str} that you enjoy?'
                 next_treelet_str = self.rg.handoff_treelet.name
 
         conditional_state = ConditionalState(prev_treelet_str=self.name,
