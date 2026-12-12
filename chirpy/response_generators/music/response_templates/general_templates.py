@@ -2,17 +2,17 @@ import random
 
 def compliment_user_musician_choice():
     return [
-        'You have really great taste in music!',
-        'You sound like a real music buff!',
-        'Your taste in music is awesome!',
+        'You have rather excellent taste in music!',
+        'You appear to be quite a connoisseur of music!',
+        'A most admirable taste in music!',
     ]
 
 def compliment_user_song_choice():
     return [
-        'That\'s a great song I love it!',
-        'I am so in love with that song too!',
-        'Yes that seems like a really nice song!',
-        'I\'m sure that sounds amazing!',
+        'A splendid composition, of which I am particularly fond!',
+        'I share your fondness for that composition!',
+        'Yes, that appears to be a most agreeable composition!',
+        'I imagine it sounds quite splendid!',
     ]
 
 def til(til):

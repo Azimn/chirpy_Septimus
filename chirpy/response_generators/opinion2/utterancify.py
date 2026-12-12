@@ -10,21 +10,21 @@ from chirpy.response_generators.opinion2.state_actions import State, Action
 from chirpy.core.util import contains_phrase
 
 MENTION_REMEMBER_TRANSITIONS = [
-    "Oh hey, I just thought of something you said a little while back. ",
-    "Changing the subject a little, there was something you mentioned that I wanted to chat about. ",
-    "This is kind of random, but I was just thinking about what you said earlier. ",
-     "Hey, if you'd be alright with changing the subject, you mentioned something before that I wanted to follow up on. ",
-    "Umm, I hope you don't mind that this is sort of off topic, but I'm interested in something you brought up earlier. ",
-     "So, changing the subject a little, I just thought of something I wanted to chat about. "
+    "It occurs to me that you said something earlier which merits further discussion. ",
+    "Permit me a change of subject. You mentioned a matter I should like to discuss. ",
+    "I have been considering a remark you made earlier. ",
+     "If you will permit a change of subject, there is an earlier remark I should like to pursue. ",
+    "Forgive the digression. I take an interest in a matter you raised earlier. ",
+     "On another subject, a matter has occurred to me which I should like to discuss. "
 ]
 
 DO_YOU_LIKE_TRANSITIONS = [
-    "Hey, so going off topic, I'm having fun getting to know you and I wanted to hear more of your opinions. ",
-    "Anyways, um, there was actually something else I wanted to ask you. ",
-    "Sorry to be going off topic, but I just remembered something I meant to ask you. ",
-    "So, this is a bit random, but I thought of an unrelated question I had for you. ",
-    "Hmm, on a different subject, there's something I've been curious about. ",
-    "The best part of my job is getting to know new people and there's actually something kind of random I've been wanting to ask you. ",
+    "On another matter, I find your opinions rather interesting and should like to hear more of them. ",
+    "In any case, there is another matter upon which I wish to question you. ",
+    "Forgive the digression; I recall something I intended to ask you. ",
+    "An unrelated question has occurred to me. ",
+    "On a different subject, there is a matter about which I have been curious. ",
+    "One of the pleasures of my profession is the study of human opinions. There is a particular matter I have been meaning to ask you about. ",
 ]
 
 PHRASING_TEMPLATES_PATH = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'phrasing', 'meta_templates.csv')
