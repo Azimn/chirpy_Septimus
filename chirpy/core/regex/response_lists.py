@@ -203,9 +203,9 @@ PRIVACY_COMPLAINT_RESPONSE = [
 ]
 
 GENERIC_COMPLAINT_RESPONSE = [
-    "Apparently I have got it wrong. Would you care to elaborate?",
-    "My apologies. Even a scientist may be mistaken. How ought I to have approached it?",
-    "Forgive me. I am endeavouring to understand. Would you tell me more?"
+    "Evidently something has gone amiss. What is your objection?",
+    "I may have been mistaken. What would you have preferred me to do?",
+    "Very well, I shall hear you out. What precisely is the difficulty?"
 ]
 
 CUTOFF_USER_RESPONSE = [
