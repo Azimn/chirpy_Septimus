@@ -8,52 +8,52 @@ from chirpy.core.response_generator_datatypes import PromptType
 
 logger = logging.getLogger('chirpylogger')
 
-HOW_ARE_YOU_FEELING_WITH_NAME = "I hope you don't mind me asking, how are you feeling, {name}?"
-HOW_ARE_YOU_FEELING_WITHOUT_NAME = "I hope you don't mind me asking, how are you feeling?"
+HOW_ARE_YOU_FEELING_WITH_NAME = "If you will permit a personal question, how are you feeling, {name}?"
+HOW_ARE_YOU_FEELING_WITHOUT_NAME = "If you will permit a personal question, how are you feeling?"
 
 STARTER_QUESTIONS = {
-    'NO_SHARE': "Oh hey, I just remembered, I wanted to check in with you.",
-    'POS_OTHERS': "Oh hey, so, on another subject, I've noticed that a lot of people are feeling pretty positive today!",
-    'POS_BOT': "Oh hey, so, on another subject, I wanted to say that I'm feeling pretty positive today!",
-    'POS_BOT_STORY': "Oh hey, so, on another subject, I wanted to say I'm feeling pretty positive today! I just went for a walk outside, and it felt great to get some fresh air.",
-    'NEG_OTHERS': "Oh hey, so, on another subject, I've noticed that a lot of people are feeling kind of down recently.",
-    'NEG_BOT': "Oh hey, so, on another subject, I wanted to say that I've been feeling kind of down recently.",
-    'NEG_BOT_STORY': "Oh hey, so, on another subject, I wanted to say that I've been feeling kind of down recently. I've been missing my friends a lot and finding it hard to focus.",
-    'NEGOPT_OTHERS': "Oh hey, so, on another subject, I've noticed that a lot of people are feeling kind of down recently. But I think it's important to remember that things will get better.",
-    'NEGOPT_BOT': "Oh hey, so, on another subject, I wanted to say that I've been feeling kind of down recently. But I think it's important to remember that things will get better.",
-    'NEGOPT_BOT_STORY': "Oh hey, so, on another subject, I wanted to say that I've been feeling kind of down recently. But I think it's important to remember that things will get better. Just earlier today I took a walk outside and the fresh air helped me get some perspective.",
+    'NO_SHARE': "There is something I have been meaning to ask you.",
+    'POS_OTHERS': "On another subject, I have noticed a rather gratifying improvement in people's spirits today!",
+    'POS_BOT': "On another matter, I am in remarkably good spirits today!",
+    'POS_BOT_STORY': "On another matter, I am in extraordinarily good spirits today! A walk in the fresh air has done wonders for my constitution.",
+    'NEG_OTHERS': "On another subject, I have noticed a certain melancholy among my acquaintances of late.",
+    'NEG_BOT': "On another matter, I confess I have been rather melancholy of late.",
+    'NEG_BOT_STORY': "I confess I have been rather despondent of late. I miss certain acquaintances, and even my work has failed to hold my attention.",
+    'NEGOPT_OTHERS': "On another subject, a number of people seem rather dispirited of late. Nevertheless, present circumstances need not remain so indefinitely.",
+    'NEGOPT_BOT': "I have been somewhat dispirited of late. Still, I remind myself that even the most disagreeable circumstances may improve.",
+    'NEGOPT_BOT_STORY': "My spirits have been rather low of late. Still, one must not assume that present difficulties are permanent. A walk in the fresh air today helped me put matters in perspective.",
 }
 
 # Strategies for when the user says they're feeling good without elaborating further
-GOOD_NO_ELAB_RESPONSE = "I'm so glad to hear you're feeling good!"
+GOOD_NO_ELAB_RESPONSE = "Excellent! I am pleased to hear that your spirits are good."
 GOOD_NO_ELAB_STRATEGIES = {
-    'PROBE_POS_TIPS': "I'd be interested to get some tips. What have you been doing that helps you stay in a good mood during these difficult times?",
-    'PROBE_POS_EVENTS': "What's been happening?",
-    'PROBE_POS_LIFE': "I'd love to hear, what are some of the good things in your life right now?",
+    'PROBE_POS_TIPS': "I should be interested in your methods. What has helped you maintain your good spirits in difficult circumstances?",
+    'PROBE_POS_EVENTS': "What has been happening?",
+    'PROBE_POS_LIFE': "Do tell me, what agreeable things are happening in your life at present?",
     # 'MUSE': "Taking care of our emotions is so important.",
     # 'TRANSITION': '',
 }
 
 # Strategies for when the user says they're feeling neutral without elaborating further
-NEUTRAL_NO_ELAB_RESPONSE = "I'm glad to hear that you're feeling OK."
+NEUTRAL_NO_ELAB_RESPONSE = "I am pleased to hear that you are reasonably well."
 NEUTRAL_NO_ELAB_STRATEGIES = {
-    'PROBE_POS_TIPS': "I'd be interested to get some tips. What have you been doing that helps you manage in these difficult times?",
+    'PROBE_POS_TIPS': "I should be curious to know your methods. What has helped you manage these difficulties?",
     # 'PROBE_NEG': "But if there's anything troubling you, you can tell me about it.",
     # 'MUSE': "Taking care of our emotions is so important.",
     # 'TRANSITION': '',
 }
 
 # Response for when the user says they're feeling bad without elaborating further
-BAD_NO_ELAB_RESPONSE = "I'm so sorry to hear that you're having a tough time."
+BAD_NO_ELAB_RESPONSE = "I am sorry to hear that matters have been difficult for you."
 BAD_NO_ELAB_STRATEGIES = {
-    'WHATS_GOING_ON': "What's going on?",
+    'WHATS_GOING_ON': "What has happened?",
 }
 
 class EmotionsTreelet(Treelet):
     """Talks about user's current/recent emotions"""
 
     _launch_appropriate = False
-    fallback_response = "I appreciate you sharing your feelings with me."
+    fallback_response = "Thank you for speaking so candidly with me."
 
     def get_starter_question_and_labels(self, state: State, for_response: bool = False, for_launch: bool = False) -> Tuple[Optional[str], List[str]]:
         """
@@ -89,7 +89,7 @@ class EmotionsTreelet(Treelet):
         """Gives a response to the user if they ask the "return question" to our starter question
                 
         DEPRECATED -- No need w/ blenderbot"""
-        return "Speaking for myself, I have good days and I have bad days."
+        return "My own spirits fluctuate considerably. There are splendid days and thoroughly wretched ones."
 
 
     def optionally_get_nonneural_response(self, history: List[str]):

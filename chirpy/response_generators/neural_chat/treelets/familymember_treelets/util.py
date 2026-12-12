@@ -8,36 +8,36 @@ GRANDMA_WORDS = ['grandma', 'grandmother', 'granny']
 GRANDPA_WORDS = ['granddad', 'grandpa', 'grandfather', 'granddaddy']
 
 YOU_MENTIONED = [
-    "You mentioned your {name}.",
-    "I think you mentioned your {name}.",
+    "You spoke of your {name}.",
+    "I believe you mentioned your {name}.",
 ]
 
 YOU_MENTIONED_EARLIER = [
-    "You mentioned your {name} earlier.",
-    "I think you mentioned your {name} earlier.",
+    "Earlier, you spoke of your {name}.",
+    "If I recall correctly, you mentioned your {name} earlier.",
 ]
 
 BRIDGE = [
-    ("I'd love to hear more about {them}, if you'd like to share.", []),
-    ("I'd be interested to hear about {them}, if you'd like to tell me.", ['interest']),
+    ("I should be curious to hear more about {them}, if you care to tell me.", []),
+    ("I would take an interest in hearing about {them}, if you wish.", ['interest']),
 ]
 
 UNIVERSAL_PERSON_STRATEGIES = {
     'NO_ADDITIONAL_QUESTION': [''],
     'WHAT_ARE_THEY_LIKE': ["What {are} {they} like?"],
-    'WHAT_DO_TOGETHER': ["What do you like to do together?", "What's something you enjoy doing together?", "What do you like to do when you hang out?"],
-    'MEMORY': ["What's something fun you've done together?", "What's something memorable you've done together?"],
+    'WHAT_DO_TOGETHER': ["What do you like to do together?", "What's something you enjoy doing together?", "How do you generally occupy yourselves when you are together?"],
+    'MEMORY': ["What particularly enjoyable occasion have you shared?", "What occasion together do you remember most vividly?"],
 }
 
 PERSON_STRATEGIES = {
-    'WHAT_ADMIRE': ["What's something that makes {them} unique?", "What's something you admire about {them}?", "What's something you really appreciate about {them}?"],
+    'WHAT_ADMIRE': ["What distinguishes {them} from others?", "What quality do you particularly admire in {them}?", "What do you especially value about {them}?"],
     'PERSONALITY': ["How would you describe {their} personality?"],
     'WHAT_THEIR_INTERESTS': ["What are some of {their} interests?"],
-    'SHARED_INTEREST': ["What's an interest you both have in common?", "What's something you're both interested in?"],
-    'HOW_YOU_MEET': ["How did you guys meet?"],
+    'SHARED_INTEREST': ["What interest do you have in common?", "What subject interests you both?"],
+    'HOW_YOU_MEET': ["How did the two of you become acquainted?"],
     'HOW_THEY_MEET': ["How did they meet?"],
     'DO_THEY_LIVE_NEARBY': ["Do {they} live nearby?"],
-    'HOW_KEEP_IN_CONTACT': ["How do you guys like to keep in contact?"],
+    'HOW_KEEP_IN_CONTACT': ["How do you generally keep in touch?"],
     'HOW_MANY': ["How many {name} do you have?"],
 }
 PERSON_STRATEGIES.update(UNIVERSAL_PERSON_STRATEGIES)
@@ -62,7 +62,7 @@ UNIVERSAL_PETCHILD_STRATEGIES = {
 }
 
 PET_CHILD_STRATEGIES = {
-    'WHAT_ADMIRE': ["What's something that makes {them} unique?", "What's something you really appreciate about {them}?"],
+    'WHAT_ADMIRE': ["What distinguishes {them} from others?", "What do you especially value about {them}?"],
     'WHAT_TYPE': ["What kind of {name} do you have?"],
     'PERSONALITY': ["How would you describe {their} personality?"],
     'HOW_MANY': ["How many {name} do you have?"],

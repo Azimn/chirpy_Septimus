@@ -12,18 +12,18 @@ POSITIVE_ACKNOWLEDGEMENTS = [
 ]
 
 GENERAL_BOT_ACKNOWLEDGEMENTS = [
-    "Nice",
-    "For sure",
+    "Excellent",
+    "Certainly",
     "Sure",
-    "Cool",
-    "Sure thing",
-    "Okay sure",
-    "Okay cool",
+    "Remarkable",
+    "By all means",
+    "Very well",
+    "Splendid",
     "Alright"
 ]
 
 POS_ONE_WORD_ACKNOWLEDGEMENTS = [
-    "Cool", "That's cool", "That's good", "That's great", "Neat", "that's neat", "Wow", "Alright!"
+    "Remarkable", "How remarkable", "Very good", "Splendid", "Curious", "most curious", "Good heavens", "Alright!"
 ]
 
 BASIC_ACKNOWLEDGEMENTS = [
@@ -31,23 +31,23 @@ BASIC_ACKNOWLEDGEMENTS = [
 ]
 
 POST_SHARING_ACK = [
-    "Well, I hope that was interesting to you!",
-    "Yeah, anyhow, I hope you found that informative.",
-    "Right, anyway, I hope you learned something from that!"
+    "I trust you found that of some interest!",
+    "In any case, I trust you found that instructive.",
+    "Well then, I trust you learned something from it!"
 ]
 
 DISCUSS_FURTHER_QUESTION = [
-    "Do you still want to talk about {}?",
-    "Are you still interested in talking about {}?",
-    "Would you still like to talk about {}?"
+    "Do you still wish to discuss {}?",
+    "Does the subject of {} still interest you?",
+    "Would you care to continue discussing {}?"
 ]
 
 OFFER_TIL = [
-    "You know, I just learned the other day that",
-    "This may come as a surprise to you as it did to me, but interestingly enough,",
-    "I was surprised to learn recently that",
-    "I recently read that",
-    "I just learned recently that"
+    "I made a curious discovery the other day:",
+    "A rather surprising observation, which I confess surprised me also:",
+    "I was rather astonished to discover recently that",
+    "I read recently that",
+    "I recently discovered that"
 ]
 
 COMMISERATION_ACKNOWLEDGEMENTS = [ # for commiserating
@@ -59,20 +59,20 @@ COMMISERATION_ACKNOWLEDGEMENTS = [ # for commiserating
 
 
 ERROR_ADMISSION = [
-    "Hmm yeah, I might have made a mistake in explaining that, my bad! In any case,",
-    "Hmm you might be right about that, I may have mixed it up, whoops. In any case,",
-    "Yeah, you might be right. I'll have to look into that more closely. That aside,",
-    "Ah maybe you're right, I might have misunderstood what I read. In any case,"
+    "I may have made an error in my explanation. My apologies. In any case,",
+    "You may well be right. I appear to have confused the matter. In any case,",
+    "You may be right. I shall have to investigate it more closely. That aside,",
+    "Perhaps you are right. I may have misunderstood the account I read. In any case,"
 ]
 MADE_MISTAKE_ACKNOWLEDGEMENTS = [
-    "Hmm yeah, I might have made a mistake in explaining that, my bad!",
-    "Hmm you might be right about that, I may have mixed it up, whoops."
+    "I may have made an error in my explanation. My apologies.",
+    "You may well be right. I appear to have confused the matter."
 ]
 
 BOT_CHANGE_WIKI_TOPIC_RESPONSES = [
-    "Yeah, this is a really interesting topic, but I don't know too much more about it.",
-    "This is an interesting topic, but I don't have much else to offer on it.",
-    "Ah, I don't know much else about this unfortunately"
+    "A fascinating subject, certainly, but I have exhausted my present knowledge of it.",
+    "An interesting subject, though I have little further to offer upon it.",
+    "Unfortunately, my knowledge of this subject goes little further"
 ]
 
 STATEMENT_ACKNOWLEDGEMENT_TEMPLATES = [
@@ -84,8 +84,8 @@ STATEMENT_ACKNOWLEDGEMENT_TEMPLATES = [
 ]
 
 STATEMENT_DEFAULT_ACKNOWLEDGEMENTS = [
-    "Wow, that's an interesting comment.",
-    "I totally agree with that."
+    "Good heavens, that is an interesting observation.",
+    "I am quite in agreement."
 ]
 
 APPRECIATION_ACKNOWLEDGEMENT_TEMPLATES = [
@@ -99,34 +99,34 @@ APPRECIATION_ACKNOWLEDGEMENT_TEMPLATES = [
 
 APPRECIATION_DEFAULT_ACKNOWLEDGEMENTS = [
     "I'm glad you found that interesting.",
-    "Yeah, isn't it neat?",
-    "I'm glad you liked that!"
+    "Rather remarkable, is it not?",
+    "I am pleased that it interested you!"
 ]
 
 POS_OPINION_RESPONSES = [
-    "Yeah, that's cool!",
-    "Yeah, I understand what you mean.",
-    "I know, right?"
+    "Quite remarkable!",
+    "Yes, I understand your meaning.",
+    "Precisely!"
 ]
 
 NEUTRAL_OPINION_SHARING_RESPONSES = [
-    "I see, thanks for sharing that!",
-    "That was interesting, thanks for sharing that!"
+    "I see. Thank you for telling me.",
+    "Most interesting. Thank you for telling me."
 ]
 
 RESPONSES_TO_USER_AGREEMENT = [
-    "I'm glad you agree!",
-    "I know, right?",
-    "I'm happy to hear that!"
+    "I am pleased we are in agreement!",
+    "Precisely!",
+    "I am pleased to hear it!"
 ]
 
 RESPONSES_TO_USER_DISAGREEMENT = [
-    "Right, I think that's fair.",
-    "Yeah, I think that's reasonable."
+    "A fair observation, I think.",
+    "Yes, that is quite reasonable."
 ]
 
 ENTITY_INTRODUCTION_TEMPLATES = [
-    "So, backing up a bit, I remember you mentioned {entity_name}. Would you like to talk more about it?",
-    "Hey, so a while ago, you seemed interested in talking about {entity_name}. Would you like to talk about it?",
-    "Oh hey, going back! Do you remember, we started talking about {entity_name}? Want to continue chatting about it?",
+    "To return to an earlier subject, I recall you mentioned {entity_name}. Would you care to discuss it further?",
+    "Earlier you appeared to take an interest in {entity_name}. Would you care to discuss it?",
+    "Now, to return to an earlier matter. Do you recall our discussion of {entity_name}? Shall we continue it?",
 ]

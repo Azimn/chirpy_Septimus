@@ -47,8 +47,8 @@ OPEN_QUESTIONS_DICTIONARY = {
     },
 
     'tourist_attraction': {
-        'poi': ["I'm thinking about visiting {entity} but I'm not sure what to do when I'm there. Do you have any thoughts about what I should do?",
-                "When I visit places, I love to take some unique photos. Do you have any ideas for where I could take a cool selfie in {entity}?" ]
+        'poi': ["I have contemplated a visit to {entity}, but I have yet to settle upon an itinerary. What would you recommend I do there?",
+                "When I visit a place, I like to make a photographic record of its curiosities. Where in {entity} would you recommend I take a photograph?" ]
     },
     # ['Ghost (Swedish band)', 'Scooter (band)', 'Imagine Dragons', 'BTS (band)', 'The Beatles', 'America (band)',
     # 'Eagles (band)', 'Fun (band)', 'Pink Floyd', 'The Cure', 'The Rolling Stones', 'Metallica', 'Led Zeppelin',
@@ -165,8 +165,8 @@ OPEN_QUESTIONS_DICTIONARY = {
     #'Florida', 'Hawaii', 'Mexico', 'California', 'Italy', 'Paris', 'New York (state)', 'Washington (state)', 'United States',
     # 'Colorado', 'Texas', 'Turkey', 'Canada', 'Las Vegas', 'Philippines', 'India', 'London',
     'location': {
-        'poi': ["I'm thinking about visiting {entity} but I'm not sure what to do when I'm there. Do you have any thoughts about what I should do?",
-                "When I visit places, I love to take some unique photos. Do you have any ideas for where I could take a cool selfie in {entity}?" ,
+        'poi': ["I have contemplated a visit to {entity}, but I have yet to settle upon an itinerary. What would you recommend I do there?",
+                "When I visit a place, I like to make a photographic record of its curiosities. Where in {entity} would you recommend I take a photograph?" ,
                 "What do you think is the most interesting thing about visiting {entity}?"]
         # {entity} could be the US so we shouldn't say we've never been at all
     },
@@ -181,7 +181,7 @@ OPEN_QUESTIONS_DICTIONARY = {
                  "What is it about {entity} that you love?"],
         'taste': ["I find it interesting how people experience taste in different ways. How would you describe the taste of {entity}?",
                   "Recently, I've been trying to appreciate my food more by really noticing how it tastes. How would you describe the taste of {entity}?"],
-        'food': ["I love trying out new flavor combinations. What do you like to have {entity} with?",
+        'food': ["I am fond of experimenting with combinations of flavours. What do you like to have {entity} with?",
                  "It's amazing how creative people are when creating new foods and dishes. What do you like to have {entity} with?"],
     },
     'human': {

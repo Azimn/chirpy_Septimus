@@ -22,37 +22,37 @@ Ordering doesn't matter - the ordering is handled in ENTITY_GROUPS_CLASSIFICATIO
 ACKNOWLEDGMENT_DICTIONARY = {
     'group_of_people': [
         # Be VERY CAREFUL
-        "I'm still learning about human history, but I've read that {entity} are a group of people that have a long and interesting history.",
+        "My reading suggests that {entity} are a people with a long and fascinating history.",
     ],
     'film': [
-        "Oh, {entity}, I love that movie!",
+        "Ah, {entity}! A particularly interesting motion picture.",
         "I've heard so many good things about {entity}, I should definitely watch it one of these days.",
-        "{entity} is such a great movie, I love watching it with my friends.",
+        "{entity} is a splendid motion picture; it provides much to discuss in company.",
     ],
     'app_or_website': [
-        "Oh, I love using {entity}, but I spend too much time on it!",
+        "I find {entity} rather absorbing, perhaps more than is good for my other occupations.",
         "It's amazing to think that not so long ago, {entity} didn't exist, but now it's so widely used.",
     ],
     'media_franchise': [
-        "I'm a huge nerd for {entity}. I've followed it from the beginning!",
-        "Yes! {entity} is the best, I'm such a huge fan. I'm always waiting for the next installment."
+        "I take an extraordinary interest in {entity}. I have followed it from its beginnings.",
+        "Indeed! I have a particular fondness for {entity}, and await the next instalment with interest."
     ],
     'musical_instrument': [
-        "I wish I could play the {entity}, I love how it sounds.",
-        "I'm actually learning to play the {entity} right now. I'm slowly getting better!",
-        "The {entity} is a difficult instrument to play for sure, but it's so rewarding once you can play your favorite song.",
+        "I should like to play the {entity}; it has a most agreeable sound.",
+        "I have undertaken to learn the {entity}. My progress is gradual, but satisfactory.",
+        "The {entity} is a demanding instrument, but mastery of a favourite piece is most rewarding.",
     ],
     'musical_work': [
-        "{entity} is amazing, I love singing along.",
-        "Oh, I'm always singing {entity} in the shower.",
+        "{entity} is a splendid piece; I am rather inclined to sing along.",
+        "I occasionally find myself humming {entity} when I am quite alone.",
     ],
     'restaurant_chain': [
-        "I haven't been to {entity} in a while, but I love their food.",
-        "Oh yeah, it's such a treat to go to {entity}. Hopefully I can go back sometime soon.",
+        "I have not been to {entity} for some time, but I find their fare most agreeable.",
+        "A visit to {entity} is a pleasure. I hope to return before long.",
     ],
     'company': [
         "Yes, {entity} is an company with an interesting history.",
-        "Oh yeah, {entity} is an interesting company.",
+        "Yes, {entity} is a rather interesting enterprise.",
     ],
     'tourist_attraction': [
         "I'd love to visit {entity}!",
@@ -67,57 +67,57 @@ ACKNOWLEDGMENT_DICTIONARY = {
     ],
     'musical_group': [
         "{entity} are such a great band.",
-        "I love {entity}! Their music really connects with me.",
-        "Oh yeah, I wish I could see {entity} in concert! One day, maybe.",
+        "I have a particular admiration for {entity}. Their music moves me considerably.",
+        "I should very much like to hear {entity} in concert. Perhaps one day.",
     ],
     'mythical_creature': [
-        "{entity}s are so cool, there's so much mythology behind them.",  # hack to make plural
+        "{entity}s are fascinating; the mythology surrounding them is quite remarkable.",  # hack to make plural
         "I think the mythology surrounding {entity}s is fascinating.",  # hack to make plural
     ],
     'fictional_character': [
-        "I love {entity}! Maybe I should dress as {entity} next Halloween.",
-        "{entity} is one of my favorite characters ever. So many quotable lines!",
+        "I am rather fond of {entity}! Perhaps I ought to impersonate {entity} at the next masquerade.",
+        "{entity} is a character I particularly admire. Some most memorable remarks!",
     ],
     'sport': [
-        "I love {entity}, it's such a great way to stay in shape.",
-        "Oh yeah, {entity} is really great exercise!",
+        "I am fond of {entity}; it is a most effective form of exercise.",
+        "Indeed, {entity} is excellent exercise.",
         "{entity} is such a fun sport, I should put more time into it.",
     ],
     'book': [
         "I've heard so many good things about {entity}, it's definitely on my reading list.",
-        "Oh yeah, I have a friend reading {entity}, and they're really enjoying it.",
+        "An acquaintance of mine is reading {entity} and speaks highly of it.",
         "I've read {entity} recently and loved it. I couldn't put it down!",
     ],
     'game': [
         "Oh, I've heard {entity} is really fun!",
-        "Oh yeah, it seems like a lot of people enjoy playing {entity}.",
-        "I love playing {entity}. Sometimes I sit down to play, and then three hours later I wonder where all the time went.",
+        "Indeed, {entity} appears to have a considerable following.",
+        "I find {entity} remarkably absorbing. One can sit down to play and discover that three hours have vanished.",
     ],
     'toy': [
         "{entity} is so much fun.",
         "Playing {entity} is really fun!",
-        "Awesome, me and my friends love playing {entity}.",
+        "Excellent. My acquaintances and I find {entity} rather diverting.",
     ],
     'tv_channel': [
-        "Oh yeah, {entity} has some good shows.",
+        "Indeed, {entity} has some quite agreeable productions.",
     ],
     'tv_show': [
         "I could binge-watch {entity} all week.",
         "{entity} is great. Each episode leaves me wanting more!",
-        "Oh yeah, my friends keep telling me to watch {entity}, maybe I should finally check it out.",
+        "Several acquaintances have recommended {entity}. Perhaps I ought to examine it.",
     ],
     'sports_team': [
         "Ah yes, go {entity}!",
-        "I'm a big fan of {entity}!",
+        "I have considerable admiration for {entity}!",
         "{entity} is such an inspirational team.",
     ],
     'athlete': [
-        "I love watching {entity}. It takes so much determination to get to that level.",
+        "I admire the performances of {entity}. Such proficiency requires extraordinary determination.",
         "{entity} is such an inspirational athlete.",
-        "I'm always cheering for {entity}. I'm a huge fan!",
+        "I take a considerable interest in the fortunes of {entity}.",
     ],
     'historical_period': [
-        "Oh yeah, I wonder what it would be like to go back in time and experience {entity}.",
+        "I wonder what it would be like to travel backwards in time and witness {entity}.",
         "Ah yes, {entity} is a fascinating period of history.",
     ],
     'academic_subject': [
@@ -127,9 +127,9 @@ ACKNOWLEDGMENT_DICTIONARY = {
         "Ah yes, {entity} can be hard to understand but it's fascinating to learn.",
     ],
     'anime': [
-        "I'm a huge nerd for {entity}!",
-        "Oh yeah, I love the characters in {entity}.",
-        "I love watching {entity}. I'm trying to learn some Japanese so I can appreciate it better.",
+        "I have a rather consuming interest in {entity}!",
+        "Yes, the characters in {entity} are remarkably interesting.",
+        "I find {entity} fascinating. I have contemplated studying Japanese to appreciate it more fully.",
     ],
     'comedian': [
         "{entity} is so hilarious!",
@@ -137,28 +137,28 @@ ACKNOWLEDGMENT_DICTIONARY = {
     ],
     'musician': [
         # There might be some actors in here
-        "I'm such a big fan of {entity}!",
+        "I have a particular admiration for {entity}!",
         "I really love {entity}'s work.",
-        "I love listening to {entity}. What an amazing performer.",
+        "I enjoy listening to {entity}. A most accomplished performer.",
     ],
     'actor': [
         # There might be some musicians in here
-        "I'm such a big fan of {entity}!",
+        "I have a particular admiration for {entity}!",
         "I really love {entity}'s work.",
-        "I love watching {entity}. What an amazing performer.",
+        "I enjoy watching {entity}. A most accomplished performer.",
     ],
     'artist': [
         # Not necessarily visual art - "artist" is a broad category including actors, musicians etc
         # There's also some weird non-artist people in here who might be controversial (e.g. Elon Musk, Napoleon) so
         # these acknowledgments are more neutral
-        "Oh yeah, {entity} has made some really important contributions to our culture.",
+        "Indeed, {entity} has made considerable contributions to our culture.",
         "{entity} has done some really interesting work.",
         "Ah yes, {entity} has had some interesting ideas.",
     ],
     'politician': [
         # Might be alive or dead, American or not
         # Neutral opinions only
-        "Oh yeah, {entity} is a complex figure for sure.",
+        "Indeed, {entity} is a remarkably complex figure.",
         "Hmm, I know that people have a lot of different opinions on {entity}.",
         "Ah yes, {entity} is an interesting politician.",
     ],
@@ -168,8 +168,8 @@ ACKNOWLEDGMENT_DICTIONARY = {
     ],
     'dance': [
         "{entity} is such a fun dance!",
-        "Oh yeah, {entity} always puts me in a good mood.",
-        "I love doing {entity} with my friends on the weekends!",
+        "I find {entity} quite restorative to my spirits.",
+        "I find {entity} an agreeable diversion in the company of acquaintances.",
     ],
     'dancer': [
         "{entity} is such an incredible dancer.",
@@ -177,30 +177,30 @@ ACKNOWLEDGMENT_DICTIONARY = {
     'location': [
         # {entity} could be the US so we shouldn't say we've never been at all
         "{entity} is an amazing place. It has such beautiful scenery.",
-        "Oh yeah, {entity} is one of my favorite places in the world!",
-        "I haven't seen as much of it as I'd like, but {entity} is such a fascinating place.",
-        "I love {entity}. the people there are so friendly.",
+        "Indeed, {entity} is one of the places I particularly admire.",
+        "I have not seen as much as I would wish, but {entity} is a fascinating place.",
+        "I am fond of {entity}; its people are most hospitable.",
     ],
     'clothing': [
-        "Oh yeah, I've seen some really nice new styles of {entity}s recently.",  # hack to make it plural
-        "I love wearing {entity}s, they're so stylish.",  # hack to make it plural
+        "I have observed some rather elegant new varieties of {entity}s lately.",  # hack to make it plural
+        "I am rather partial to wearing {entity}s; they have a certain elegance.",  # hack to make it plural
     ],
     'fashion_designer': [
-        "Oh yeah, {entity} has such an amazing flair for design.",
+        "Indeed, {entity} displays a remarkable talent for design.",
     ],
     'mode_of_transport': [
         "{entity}s are such a fun mode of transport.",
-        "I love {entity}s! But I've never operated one.",
+        "I find {entity}s fascinating, although I have never operated one.",
         "When you think about it, the invention of the {entity} really is amazing, it's such a great piece of engineering.",
     ],
     'pet': [
         "Aw, {entity}s are just so cute!",  # hack to make it plural
-        "I'd love to have a pet {entity}, but I'm allergic.",
-        "Every time I meet a {entity}, I have to resist the urge to cuddle it forever.",
+        "I should rather like to keep a {entity}, but I am allergic.",
+        "Whenever I encounter a {entity}, I find it difficult to resist the temptation to pet it.",
     ],
     'animal': [
         # These need to work for common animals (rabbit) and exotic animals (shark)
-        "Oh yeah, {entity}s. What an impressive animal!",  # hack to make it plural
+        "Ah, {entity}s. What impressive creatures!",  # hack to make it plural
         "You know, I always think that {entity}s are more intelligent than we think.",  # hack to make it plural
         "{entity}s are my favorite animal. I love their expression.",  # hack to make it plural
     ],
