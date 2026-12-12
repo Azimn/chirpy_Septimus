@@ -146,7 +146,7 @@ class HandleNameTreelet(Treelet):
                                                user_intent=user_intent))
 
         elif user_intent == UserIntent.repeat:
-            return ResponseGeneratorResult(text="I was asking your name.", priority=priority,
+            return ResponseGeneratorResult(text="I was asking your name. What shall I call you?", priority=priority,
                                            needs_prompt=False, state=state, cur_entity=None,
                                            conditional_state=ConditionalState(next_treelet_str=self.rg.handle_name_treelet.name,
                                                                               user_intent=user_intent))

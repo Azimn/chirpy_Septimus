@@ -16,11 +16,17 @@ from chirpy.response_generators.closing_confirmation.state import *
 
 logger = logging.getLogger('chirpylogger')
 
+CLOSING_COMPLIMENTS = [
+    "I have found you rather easy to talk to.",
+    "I have enjoyed our conversation. You make interesting company.",
+    "It has been a pleasure. You have the uncommon virtue of listening."
+]
+
 CLOSING_CONFIRMATION_QUESTION = ["Shall we leave it there?",
                                  "Are you wishing to end our conversation?",
                                  "Would you prefer to stop for now?"]
 CLOSING_CONFIRMATION_CONTINUE = ["Very well. We can continue.",
-                                 "Certainly. What else is on your mind?",
+                                 "Certainly. We need not finish just yet.",
                                  "As you wish.",
                                  "By all means, let us continue."]
 
@@ -61,7 +67,7 @@ class ClosingConfirmationResponseGenerator(ResponseGenerator):
 
     @staticmethod
     def get_closing_confirmation():
-        return random.choice(CLOSING_CONFIRMATION_QUESTION)
+        return f"Alright, {random.choice(CLOSING_COMPLIMENTS)} {random.choice(CLOSING_CONFIRMATION_QUESTION)}"
 
     def handle_custom_activation_checks(self):
         state = self.get_current_rg_state()
