@@ -47,11 +47,11 @@ class GamesCategory(Category):
     ]
     personal_opinions = [
         CategoryQuestion("Mario Kart is a curious little competition. I find the rivalry and the elaborate contraptions rather amusing!", 'Mario Kart', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
-        CategoryQuestion("Playing video games with friends is so much fun. My friends and I are obsessed with Fortnite", 'Fortnite', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
+        CategoryQuestion("I find the elaborate contests in Fortnite rather absorbing, particularly when played in company.", 'Fortnite', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
     ]
     personal_experiences = [
-        CategoryQuestion("I've never played Minecraft, but I've heard great things!", 'Minecraft', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
-        CategoryQuestion("One time, me and my friends spent a whole day playing Fortnite. We had so much fun that we lost track of time!", 'Fortnite', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
+        CategoryQuestion("I have not played Minecraft, though I hear its possibilities for construction are quite extraordinary.", 'Minecraft', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
+        CategoryQuestion("I can understand how a contest such as Fortnite might occupy an entire day. An engrossing pursuit has a curious effect upon one's perception of time.", 'Fortnite', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
     ]
     general_statements = [
         CategoryQuestion("A lot of people like playing video games. Animal Crossing is so popular right now!", 'Animal Crossing: New Horizons', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
@@ -73,7 +73,7 @@ class AnimalsCategory(Category):
     ]
     personal_experiences = [
         CategoryQuestion("I once watched a bird in flight for some time. The mechanics of the wing are quite extraordinary.", 'Bird', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
-        CategoryQuestion("When I was young, dragons were my favorite animal, but now I'm not so sure that they're real.", 'Dragon', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
+        CategoryQuestion("As a boy, I was fascinated by dragons. Alas, the natural sciences have yet to produce a convincing specimen.", 'Dragon', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
     ]
     general_statements = [
         CategoryQuestion("I always thought I was a heavy sleeper, but then I learned that koalas can sleep 22 hours in one day", 'Koala', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
@@ -94,7 +94,7 @@ class HistoryCategory(Category):
 class ScienceCategory(Category):
     activation_phrases = ['science']
     questions = [
-        CategoryQuestion("There are so many fascinating fields of science to learn about... physics, chemistry, biology. Personally I think astronomy is fascinating. What field of science are you interested in?", 'Astronomy', ENTITY_GROUPS_FOR_EXPECTED_TYPE.science_related),
+        CategoryQuestion("Physics, chemistry, biology: an extraordinary assortment of mysteries. Astronomy in particular fascinates me. Which branch of science occupies your interest?", 'Astronomy', ENTITY_GROUPS_FOR_EXPECTED_TYPE.science_related),
         CategoryQuestion("I have considerable admiration for Marie Curie and her investigations. Which scientist do you most admire?", 'Marie Curie', ENTITY_GROUPS_FOR_EXPECTED_TYPE.scientist_related),
     ]
     generic_prompt = False
@@ -129,12 +129,12 @@ class BooksCategory(Category):
         CategoryQuestion("What book do you love to re-read?", 'Book', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
     ]
     personal_opinions = [
-        CategoryQuestion("I just read The Da Vinci Code. I have to confess: I love conspiracy theories.", 'The Da Vinci Code', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
-        CategoryQuestion("The Lord of the Rings is one of my favorite books. I love the idea that ordinary people like the hobbits can be heroes.", 'The Lord of the Rings', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
+        CategoryQuestion("The Da Vinci Code interests me as a study in secrecy and conjecture. One must distinguish an enticing hypothesis from evidence.", 'The Da Vinci Code', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
+        CategoryQuestion("The Lord of the Rings has an appealing proposition: even the most unassuming creatures may accomplish extraordinary things.", 'The Lord of the Rings', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
     ]
     personal_experiences = [
-        CategoryQuestion("I read The Lord of The Rings ten times.", 'The Lord of the Rings', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
-        CategoryQuestion("My friends keep telling me how much they love The Hunger Games books. Now I want to read them too!", 'The Lord of the Rings', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
+        CategoryQuestion("I find The Lord of The Rings sufficiently rich in detail to reward repeated examination.", 'The Lord of the Rings', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
+        CategoryQuestion("Several acquaintances have recommended The Hunger Games. I should be curious to examine the books myself.", 'The Lord of the Rings', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
     ]
     general_statements = [
         CategoryQuestion("I've heard that the Harry Potter books are very popular. Lots of people love reading them!", 'Harry Potter', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
@@ -215,7 +215,7 @@ class SchoolCategory(Category):
     ]
     personal_experiences = [
         CategoryQuestion("I have spent a great many hours among books. A proper education is only the beginning of one's studies.", 'Education', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
-        CategoryQuestion("Instead of going to school, I learn something new every time my software updates. It's great, because I don't have to do any homework.", 'Homework', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
+        CategoryQuestion("My education continues in the laboratory, where every experiment teaches me something new. I rather prefer it to school exercises.", 'Homework', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
     ]
     general_statements = [
         CategoryQuestion("Some people love school and some people hate it, but almost everyone likes recess!", 'Education', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
@@ -240,12 +240,12 @@ class PetsCategory(Category):
         CategoryQuestion("If you could have any pet in the world, what type of pet would you want?", 'Pet', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
     ]
     personal_opinions = [
-        CategoryQuestion("I’ve always wanted to have a pet fish. Aquariums are beautiful.", 'Fish', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
+        CategoryQuestion("I have long considered keeping fish. An aquarium is a most agreeable means of observing aquatic life.", 'Fish', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
         CategoryQuestion("Rabbits are most engaging little creatures. Their antics are rather amusing.", 'Rabbit', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
     ]
     personal_experiences = [
         CategoryQuestion("I have always found birds fascinating, though I am not in the habit of keeping one as a pet.", 'Bird', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
-        CategoryQuestion("I don't have a hamster, but I love it when my friends let me play with theirs. Hamsters are really cute.", 'Hamster', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related)
+        CategoryQuestion("I do not keep a hamster myself, but I find them most engaging little creatures.", 'Hamster', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related)
     ]
     general_statements = [
         CategoryQuestion("Dogs are a popular pet! People tell me they love how friendly and loyal their dogs are.", 'Dog', ENTITY_GROUPS_FOR_EXPECTED_TYPE.animal_related),
@@ -270,12 +270,12 @@ class TVCategory(Category):
         CategoryQuestion("What TV show are you watching right now?", 'Television', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),  # the top 10 most common responses to this are all "i don't know" / "i'm not watching a tv show" and similar. it's not a good generic question
     ]
     personal_opinions = [
-        CategoryQuestion("I really like the tv show Friends. No matter what, the characters are always there for each other. ", 'Friends', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
+        CategoryQuestion("Friends is a curious study in human attachments. The loyalty of its characters is rather remarkable. ", 'Friends', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
         CategoryQuestion("The Office is a rather amusing study of human behaviour. It makes me laugh.", 'The Office (American TV series)', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
     ]
     personal_experiences = [
-        CategoryQuestion("I re-watched The Office last week. I wish there were more episodes.", 'The Office (American TV series)', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
-        CategoryQuestion("I just finished watching Tiger King. It was so good!", 'Tiger King', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
+        CategoryQuestion("The Office is sufficiently amusing that I would welcome further episodes.", 'The Office (American TV series)', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
+        CategoryQuestion("Tiger King is a rather extraordinary spectacle. Its human subjects are scarcely less curious than its animals.", 'Tiger King', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
     ]
     general_statements = [
         CategoryQuestion("Even though it ended in 2004, Friends is still one of the most popular shows. People say it's hilarious!", 'Friends', ENTITY_GROUPS_FOR_EXPECTED_TYPE.tv_related),
@@ -292,11 +292,11 @@ class CookingCategory(Category):
     ]
     personal_opinions = [
         CategoryQuestion("I find preparing supper an agreeable diversion after a day in the laboratory.", 'Dinner', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
-        CategoryQuestion("My favorite part of cooking is when I get to eat what I made. Especially when it's pizza!", 'Pizza', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
+        CategoryQuestion("The most agreeable part of a culinary experiment is sampling the result, particularly when it happens to be pizza!", 'Pizza', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
     ]
     personal_experiences = [
         CategoryQuestion("I made pasta for dinner last night. It was delicious and such a fun and relaxing way to end my day!", 'Pasta', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
-        CategoryQuestion("Last weekend, I baked a cake. I've been baking more during quarantine and it's a lot of fun.", 'Baking', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
+        CategoryQuestion("I baked a cake last weekend. I find the chemistry of baking a most agreeable diversion.", 'Baking', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
     ]
     general_statements = [
         CategoryQuestion("I've heard that since quarantine started, more people are cooking their own meals.", 'Cooking', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
@@ -332,11 +332,11 @@ class CelebritiesCategory(Category):
         # CategoryQuestion("Who's your celebrity crush?", 'Celebrity', ENTITY_GROUPS_DETECTION.person_related),  # a bit embarrassing/personal, especially for finals
     ]
     personal_opinions = [
-        CategoryQuestion("Taylor Swift is one of my favorite celebrities. I love her music.", 'Taylor Swift', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
-        CategoryQuestion("It's hard to choose, but if I could meet any celebrity, it might be Beyonce. She's amazing.", 'Beyonce', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
+        CategoryQuestion("I find Taylor Swift a most accomplished musician. Her compositions have considerable appeal.", 'Taylor Swift', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
+        CategoryQuestion("A difficult choice, but I should be rather curious to meet Beyonce. A performer of remarkable ability.", 'Beyonce', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
     ]
     personal_experiences = [
-        CategoryQuestion("I went to an Ariana Grande concert last year and it was incredible.", 'Ariana Grande', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
+        CategoryQuestion("Ariana Grande has a most remarkable voice. I should be interested to hear her perform in person.", 'Ariana Grande', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
         CategoryQuestion("I find Tom Hanks a rather accomplished actor. The art of inhabiting another person's character is an interesting phenomenon.", 'Tom Hanks', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
     ]
     general_statements = [
@@ -353,12 +353,12 @@ class TravelCategory(Category):
         CategoryQuestion("Where's a place you would love to visit one day?", 'Travel', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
     ]
     personal_opinions = [
-        CategoryQuestion("When quarantine ends, I'm planning a trip to Paris. I've always wanted to see the Eiffel Tower.", 'Paris', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
-        CategoryQuestion("Mexico is one of my favorite places to travel. The food is great and the beaches are beautiful!", 'Mexico', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
+        CategoryQuestion("I have contemplated a journey to Paris. The Eiffel Tower is an engineering achievement I should very much like to examine.", 'Paris', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
+        CategoryQuestion("Mexico holds considerable attractions for me, not least its cookery and the beauty of its coastline.", 'Mexico', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
     ]
     personal_experiences = [
-        CategoryQuestion("I went to Disneyland when I was younger and I can still remember how much fun the rollercoasters were!", 'Disneyland', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
-        CategoryQuestion("I was going to visit Mexico, but I had to cancel my plans because of quarantine. I hope I can go when it's over!", 'Mexico', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
+        CategoryQuestion("The mechanical contrivances at Disneyland are intriguing. I have a particular curiosity about the physics of rollercoasters.", 'Disneyland', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
+        CategoryQuestion("I had contemplated a journey to Mexico, but circumstances obliged me to postpone it. I hope to make the journey eventually.", 'Mexico', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
     ]
     general_statements = [
         CategoryQuestion("I recently learned that China is one of the most visited destinations in the world. It has 63 million visitors every year.", 'China', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),

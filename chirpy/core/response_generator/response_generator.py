@@ -436,7 +436,7 @@ class ResponseGenerator(NamedCallable):
         For responses where we want to gently transition from this RG to another RG
         :return:
         """
-        text = get_neural_fallback_handoff(self.state_manager.current_state) or "Ok, cool!"
+        text = get_neural_fallback_handoff(self.state_manager.current_state) or "Very well!"
         return ResponseGeneratorResult(text=text, priority=ResponsePriority.WEAK_CONTINUE, needs_prompt=True,
                                        state=self.state, cur_entity=None, conditional_state=self.ConditionalState(),
                                        answer_type=AnswerType.ENDING)
@@ -494,7 +494,7 @@ class ResponseGenerator(NamedCallable):
         if user_name:
             response = f"If I remember correctly, your name is {user_name}."
         else:
-            response = "Hmm, I don't think you gave me your name."
+            response = "I do not believe you have told me your name."
         return ResponseGeneratorResult(text=f"{response} Anyway, as I was saying: {last_sentence}",
                             priority=ResponsePriority.STRONG_CONTINUE, needs_prompt=False,
                             state=self.state if self.state is not None else self.State(), cur_entity=self.get_current_entity(),
@@ -518,9 +518,9 @@ class ResponseGenerator(NamedCallable):
     def handle_alexa_command(self, slots):
         last_sentence = get_last_sentence(self.get_previous_bot_utterance(), drop_punctuation=False, split_clauses=True)
         return ResponseGeneratorResult(
-            text="This is an Alexa Prize Socialbot. I'm happy to chat with you, but I can't execute typical Alexa "
-                    "commands like that one. If you want to stop chatting, just say, stop, and you can "
-                    f"try your voice command again. But I'd love to keep talking to you! As I was saying, {last_sentence}",
+            text="You are conversing with Doctor Septimus Pretorius. I am happy to discuss a subject, but I cannot execute device "
+                    "commands of that sort. If you wish to end our conversation, simply say, stop, and you can "
+                    f"try your voice command again. But I should prefer to continue our discussion. As I was saying, {last_sentence}",
             priority=ResponsePriority.STRONG_CONTINUE,
             needs_prompt=False,
             state=self.state if self.state is not None else self.State(),
@@ -534,7 +534,7 @@ class ResponseGenerator(NamedCallable):
             self.set_cache(f'{self.name}_last_bot_sentence', None)
             if user_gave_nevermind(self.state_manager.current_state):
                 return ResponseGeneratorResult(
-                    text=f"Oh, that's okay. {back_transition}",
+                    text=f"Very well. {back_transition}",
                     priority=ResponsePriority.STRONG_CONTINUE,
                     needs_prompt=False,
                     state=self.state if self.state is not None else self.State(),
@@ -555,7 +555,7 @@ class ResponseGenerator(NamedCallable):
             last_sentence = get_last_sentence(self.get_previous_bot_utterance(), drop_punctuation=False, split_clauses=True)
             self.set_cache(f'{self.name}_last_bot_sentence', last_sentence)
             return ResponseGeneratorResult(
-                text="Sure, what's up?",
+                text="Certainly. What is it?",
                 priority=ResponsePriority.STRONG_CONTINUE,
                 needs_prompt=False,
                 state=self.state if self.state is not None else self.State(),
@@ -567,7 +567,7 @@ class ResponseGenerator(NamedCallable):
         last_sentence = get_last_sentence(self.get_previous_bot_utterance(), drop_punctuation=False, split_clauses=True)
         logger.primary_info(f"Chatty Phrase: {slots['chatty_phrase']}")
         return ResponseGeneratorResult(
-            text=response_lists.ONE_TURN_RESPONSES.get(slots['chatty_phrase'], "Ok, I'd love to talk to you! What would you like to talk about?"),
+            text=response_lists.ONE_TURN_RESPONSES.get(slots['chatty_phrase'], "By all means. What subject shall we investigate together?"),
             priority=ResponsePriority.STRONG_CONTINUE,
             needs_prompt=False,
             state=self.state if self.state is not None else self.State(),
@@ -576,7 +576,7 @@ class ResponseGenerator(NamedCallable):
             )
 
     def handle_user_name_correction(self, slots):
-        apology = "Oops, it sounds like I got your name wrong. I'm so sorry about that! I won't make that mistake again."
+        apology = "My apologies. Evidently I have mistaken your name. I shall endeavour not to repeat the error."
         last_sentence = get_last_sentence(self.get_previous_bot_utterance(), drop_punctuation=False, split_clauses=True)
         setattr(self.state_manager.user_attributes, 'name', None)
         setattr(self.state_manager.user_attributes, 'discussed_aliens', False)
@@ -592,7 +592,7 @@ class ResponseGenerator(NamedCallable):
     def handle_story_request(self, slots):
         last_sentence = get_last_sentence(self.get_previous_bot_utterance(), drop_punctuation=False, split_clauses=True)
         return ResponseGeneratorResult(
-            text=f"Sure, here's a story someone told me. {self.choose(response_lists.STORIES)}. But anyway, as I was saying: {last_sentence}",
+            text=f"Very well, here is a curious little story I was told. {self.choose(response_lists.STORIES)}. Now, as I was saying: {last_sentence}",
             priority=ResponsePriority.STRONG_CONTINUE,
             needs_prompt=False,
             state=self.state if self.state is not None else self.State(),
@@ -625,7 +625,7 @@ class ResponseGenerator(NamedCallable):
     def handle_weather(self, slots):
         last_sentence = get_last_sentence(self.get_previous_bot_utterance(), drop_punctuation=False, split_clauses=True)
         return ResponseGeneratorResult(
-            text=f"I live in the cloud so I'm not sure what the weather is like on earth! But anyway, I was just saying: {last_sentence}",
+            text=f"I have no reliable information about the weather where you are. But to return to the matter at hand: {last_sentence}",
             priority=ResponsePriority.STRONG_CONTINUE,
             needs_prompt=False,
             state=self.state if self.state is not None else self.State(),
@@ -636,7 +636,7 @@ class ResponseGenerator(NamedCallable):
     def handle_what_time(self, slots):
         last_sentence = get_last_sentence(self.get_previous_bot_utterance(), drop_punctuation=False, split_clauses=True)
         return ResponseGeneratorResult(
-            text=f"I live in the cloud so I'm not sure what time it is on earth! But anyway, I was just saying: {last_sentence}",
+            text=f"I cannot tell you the precise hour where you are. Now, as I was saying: {last_sentence}",
             priority=ResponsePriority.STRONG_CONTINUE,
             needs_prompt=False,
             state=self.state if self.state is not None else self.State(),
