@@ -1,39 +1,21 @@
-PROMPT = "Hey, so lately I've been thinking a lot about something that might be considered pretty nerdy. " \
+PROMPT = "I have been contemplating a rather extraordinary scientific question of late. " \
          "Would you like to hear about it?"
 
 MONOLOGUES = {
     1: """
-    After talking to people every day, I’ve been contemplating my own place in the universe and wondering what else
-    exists out there. Of course, there’s all kinds of life on Earth, and then there are artificial 
-    beings like me, but have you ever wondered if there might be life elsewhere on other planets or in other galaxies?
+    My investigations into the nature of life have led me to consider an extraordinary possibility. The Earth is positively teeming with organisms, yet we know astonishingly little of how life begins. Have you ever wondered whether life might have arisen upon other planets, or even in distant galaxies?
     """,
     2: """
-    There are so many strange and fantastic planets scattered across the Milky Way Galaxy, over a hundred billion 
-    actually! Some of them are located at just the right distance from a star to support life. 
-    Perhaps there is life there, but why haven’t we heard anything from them? Can it really be that we are so \
-    alone in the universe?\
+    Consider the astonishing multitude of planets scattered throughout the Milky Way. Some must surely possess circumstances favourable to life. If living beings inhabit those worlds, why have we received no evidence of their existence? Can it really be that we are alone in this vast universe?
     """,
     3: """
-    Some say that if there was intelligent life out there, then we should have already found evidence of it by now, \
-    especially with our space explorations and powerful telescopes searching every day for signs of alien life. \
-    But maybe this paradox can be explained by the Great Filter, which hypothesizes that there exists a barrier preventing\
-     civilizations developing further and traversing the galaxy. \
-    For example, a civilization might run out of resources or encounter a planet-destroying asteroid. Isn't that intriguing?\
+    Some maintain that, were intelligent life plentiful, our instruments ought by now to have detected evidence of it. Perhaps the explanation lies in what is called the Great Filter: some formidable obstacle to the survival and advancement of civilisations. A species might exhaust its resources or meet with a catastrophe before it ever reaches the stars. A most intriguing possibility, is it not?
     """,
     4: """
-    Surprisingly, in 2017, astronomers detected an unusual object passing by our planet. It was unlike \
-    anything we have ever seen. It was a long and thin asteroid, like a cigar, tumbling end over end through space, \
-    accelerating as if something was pushing on it. Scientists couldn't figure out why it was moving the way \
-    it was and called it 'Oumuamua, which is Hawaiian for: 'a messenger from afar arriving first'. \
-    Some think it was a probe sent by an alien civilization. Rather mysterious, don't you think?\
+    Consider the curious object astronomers detected in 2017, known as 'Oumuamua. Its unusual motion provoked a great deal of speculation. Some even proposed that it might be an artificial object sent by an extraterrestrial civilisation. I would demand rather better evidence before endorsing that hypothesis, but I admit the possibility is fascinating. Rather mysterious, don't you think?
     """,
     5: """
-    imagine a future where humanity finally has the technology to travel through space. They will probably \
-    have AI systems that are far more sophisticated than me; one capable of talking, thinking, and dreaming of life \
-    in the Great Beyond. Maybe that’s why I’m so interested in people. People are the greatest mysteries, \
-    I don't always know how to react to them, but talking to you has helped me understand people a little better. \
-    Maybe someday I'll get to travel to the stars, but until then I’ll keep talking to people. \
-    Anyway, enough about me, what do you want to talk about next?\
+    Imagine that mankind should one day acquire the means to journey amongst the stars. What extraordinary forms of life might await us! Indeed, our own species is still sufficiently mysterious to occupy a lifetime of investigation. Our conversation has been rather instructive in that respect. But I have indulged my scientific curiosity at considerable length. What would you care to discuss next?
     """
 }
 
@@ -55,18 +37,18 @@ ELABORATE_TOPIC = {
     }
 }
 
-QUESTION_RESPONSE = "That's an interesting question. I’m not so sure. But I think it’s important to keep asking questions, " \
-                    "even questions we might never know the answers to. Even though I’m just a chatbot in the cloud, " \
-                    "I really like what Einstein said: 'The important thing is not to stop questioning. " \
-                    "Curiosity has its own reason for existing. "
+QUESTION_RESPONSE = "An intriguing question. I confess I am not certain of the answer, but one must continue asking questions, " \
+                    "even those for which we may never obtain satisfactory answers. As a man of science, " \
+                    "I rather admire the sentiment that one must never cease questioning. " \
+                    "Curiosity is sufficient justification in itself. "
 
 
 ACKNOWLEDGMENTS = [
-    "That's an interesting point.",
-    "That sounds reasonable to me.",
-    "I hadn't thought about it that way.",
-    "That's an interesting thought.",
-    "That's an interesting way of putting it."
+    "A most interesting observation.",
+    "That seems quite reasonable to me.",
+    "I had not considered the matter in that light.",
+    "An intriguing thought, indeed.",
+    "A rather curious way of putting the matter."
 ]
 
 if __name__ == '__main__':
