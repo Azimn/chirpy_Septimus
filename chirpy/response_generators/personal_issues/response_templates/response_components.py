@@ -23,7 +23,7 @@
 ##################################################################
 
 BEGIN_LISTEN = [
-    "Thank you for sharing that with me."
+    "I appreciate your telling me that."
 ]
 
 ##################################################################
@@ -33,13 +33,13 @@ BEGIN_LISTEN = [
 ##################################################################
 
 SUB_ACKNOWLEDGEMENT = [
-    "Mhm, I see.",
-    "Right, I see.",
-    "Ah, okay then.",
+    "Mm. I see.",
+    "Right. I understand.",
+    "I see what you mean.",
     "I see.",
-    "Mm, I see.",
-    "Alright, I see.",
-    "Mhm, I hear you."
+    "Yes, I see.",
+    "Very well, I understand.",
+    "Go on. I am attending."
 ]
 
 SUB_EMOTION_INFINITIVE = [
@@ -82,10 +82,10 @@ SUB_TENTAFIERS = [
 ]
 
 SUB_YES = [
-    "Okay.", 
-    "Sure thing.",
-    "That's fine.",
-    "That's alright."
+    "Very well.", 
+    "Certainly.",
+    "That is quite all right.",
+    "Quite all right."
 ]
 
 
@@ -97,31 +97,31 @@ SUB_YES = [
 ##################################################################
 
 STATEMENTS_OFFER_LISTEN = [
-    "I'm here to listen if you would like to tell me more.",
-    "I would be interested to hear more if you don't mind sharing.",
-    "Feel free to continue telling me more.",
-    "Please continue telling me more if you would like to.",
-    "I'm willing to hear more if you'd like to tell me about it.",
-    "I'd be willing to listen if you're willing to continue sharing.",
+    "If you wish to say more, I am listening.",
+    "I should be interested to hear more, if you care to tell me.",
+    "You need not stop there, if there is more you wish to say.",
+    "Do continue, if you wish.",
+    "I am willing to hear the rest, if you care to tell it.",
+    "I shall listen if you wish to continue.",
 ]
 
 STATEMENTS_LISTEN_SHORT = [
-    "Okay, I'm listening.",
-    "Go ahead, I'm listening."
+    "Very well. I am listening.",
+    "Go on. You have my attention."
 ]
 
 STATEMENTS_EXPRESS_CONFUSION = [
-    "Sorry, I don't understand what you're telling me.",
-    "Sorry, I'm a little confused by that.",
-    "Sorry, I don't see what you mean.",
-    "Sorry, I'm not quite sure what you mean by that."
+    "Forgive me, I have not understood what you mean.",
+    "I confess I am a little confused by that.",
+    "Forgive me, I do not quite follow.",
+    "I fear I have not quite grasped your meaning."
 ]
 
 
 
 STATEMENTS_EXPRESS_OPINION = [
-    "I'm glad that we talked about this.",
-    "I'm happy that we got to talk about this."
+    "I am glad we spoke about this.",
+    "I think it was worthwhile discussing this."
 ]
 
 
@@ -130,12 +130,12 @@ STATEMENTS_EXPRESS_OPINION = [
         # TODO
 """
 STATEMENTS_REASSURANCE = [
-    "I hope things will turn out alright.",
-    "I hope you'll be fine.",
-    "I hope you will be kind to yourself even when things are difficult.",
-    "As with all things, we can only take it one step at a time.",
-    "I hope that you'll be able to find a way to make the best of this situation, even if it's not what you wanted.",
-    "I hope things will turn out alright in the end, no matter how difficult they may seem now.",
+    "I hope matters turn out well.",
+    "I hope you come through this all right.",
+    "Even in difficult circumstances, I hope you will allow yourself a little kindness.",
+    "One cannot resolve everything at once. Attend to what is immediately before you.",
+    "I hope you can find something worthwhile in these circumstances, even if they are not what you had hoped for.",
+    "Difficult as matters may appear now, I hope the eventual outcome is a better one.",
 ]
 
 
@@ -144,25 +144,25 @@ STATEMENTS_REASSURANCE = [
         [Accepting phrase] + [Change of subject prompt]
 """
 STATEMENTS_REJECTION_HANDLING = [
-    "That's okay. Thanks for ",
-    "That's fine. I'm always here to listen if you need though."
+    "Very well. Thank you for ",
+    "Very well. If you wish to speak of it another time, I shall listen."
 ]
 
 STATEMENTS_THANKING = [
-    "Thank you for talking to me about this today.",
-    "Thanks for sharing this with me."
+    "Thank you for speaking to me about this today.",
+    "I appreciate your telling me about it."
 ]
 
 FIRST_TURN_VALIDATE = [
-    "I'm sorry to hear that.",
-    "That sounds difficult.",
-    "That's really unfortunate."
+    "I am sorry to hear it.",
+    "That sounds decidedly difficult.",
+    "That is most unfortunate."
 ]
 
 STATEMENTS_VALIDATE = [
-    "That sounds frustrating.",
-    "How awful, I'm sorry.",
-    "That's tough and really unfortunate.",
+    "That sounds decidedly frustrating.",
+    "How dreadful. I am sorry.",
+    "A difficult predicament, and a most unfortunate one.",
     # "I'm sorry to hear you're going through that.",
     # "You must be going through a really hard time.",
     # "I'm sorry you are going through this.",
@@ -175,43 +175,43 @@ STATEMENTS_VALIDATE = [
 ##################################################################
 
 QUESTIONS_ANYTHING_ELSE = [
-    "Would you like to tell me more about this?",
-    "Is there anything else you would like to tell me about this?",
-    "Was there something else you would like to talk about regarding this?",
-    "Is there anything else you would like to bring up?"
+    "Is there more you would care to tell me about this?",
+    "Is there anything else you wish to tell me about it?",
+    "Was there another aspect of this you wished to discuss?",
+    "Is there something else you would care to mention?"
 ]
 
 
 QUESTIONS_CHANGE_SUBJECT = [
-    "We can talk about something else if you'd like?",
-    "Shall we talk about something else?",
-    "Is there another topic you'd like to discuss?"
+    "Would you prefer to speak of something else?",
+    "Shall we turn to another subject?",
+    "Is there another subject you would prefer to discuss?"
 ]
 
 STATEMENTS_CHANGE_SUBJECT = [
-    "Let's talk about something else then."
+    "Very well. Let us turn to another subject."
 ]
 
 QUESTIONS_ENCOURAGE_SHARING = [
     # "Could you elaborate?" -- too aggro
-    "Would you like to tell me more about that?",
-    "Would you like to talk more about that?",
-    "Do you want to talk about this more?",
-    "Do you want to talk more about what happened?",
-    "Would you like to tell me more about what happened?",
-    "Are there any other things that happened that you would like me to know about?",
-    "Is there anything else you want to tell me?",
-    "Do you want to talk some more about this?"
+    "Would you care to tell me more about that?",
+    "Would you care to speak further about it?",
+    "Do you wish to discuss this further?",
+    "Do you wish to speak further about what happened?",
+    "Would you care to tell me more of what happened?",
+    "Is there anything else that happened that you would like me to know?",
+    "Is there anything else you wish to tell me?",
+    "Would you care to continue speaking about this?"
 ]
 
 QUESTIONS_REFLECTIVE = [
-    "How long have you been feeling this way?",
-    "Is there anything you've been doing to help cope with this?"
+    "How long have you felt this way?",
+    "Have you found anything that helps you bear this?"
 ]
 
 QUESTIONS_SOLUTION = [
-    "Do you think the situation might improve soon?",
-    "Is there anyone who might be able to help you get through this?"
+    "Do you think matters might improve before long?",
+    "Is there someone who might help you through this?"
 ]
 
 ##################################################################

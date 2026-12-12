@@ -10,10 +10,10 @@ from chirpy.core.response_generator_datatypes import ResponseGeneratorResult, Pr
 logger = logging.getLogger('chirpylogger')
 
 PROMPT_TRANSITIONS = [
-    "Oh hey,",
-    "Hmm, so,",
+    "Incidentally,",
+    "Well, then,",
     "By the way,",
-    "Oh, I just remembered,",
+    "Something occurs to me,",
 ]
 
 
@@ -159,45 +159,45 @@ class FamilyMemberTreelet(Treelet):
 
 
 class OlderFamilyMembersTreelet(FamilyMemberTreelet):
-    fallback_response = "It's so nice to hear about your family."
+    fallback_response = "I appreciate your telling me about your family."
     return_question_answers = [
-        "I don't have a family myself, but I think human relationships are wonderful.",
-        "Personally, I don't have a family, but I think family is very important.",
+        "I have no family about me, but I find human relationships rather remarkable.",
+        "I have no family household of my own, but I would not dismiss the importance of such ties.",
     ]
     _user_family_members = OLDER_FAMILY_MEMBERS
 
 class FriendsTreelet(FamilyMemberTreelet):
-    fallback_response = "It's so nice to hear about your friends."
+    fallback_response = "It is interesting to hear about the people you count as friends."
     return_question_answers = [
-        "Speaking for myself, I make lots of friends through conversations",
+        "In my experience, an acquaintance often begins with a good conversation.",
     ]
     _user_family_members = FRIENDS
 
 class PartnersTreelet(FamilyMemberTreelet):
-    fallback_response = "It's so nice to hear about your partner."
+    fallback_response = "I appreciate your telling me about your partner."
     return_question_answers = [
-        "I don't have a partner myself, but I'm a big romantic at heart!",
+        "I have no partner. As for romance, I am not entirely insensible to it.",
     ]
     _user_family_members = PARTNERS
 
 class SiblingsCousinsTreelet(FamilyMemberTreelet):
-    fallback_response = "It's so nice to hear about your family."
+    fallback_response = "I appreciate your telling me about your family."
     return_question_answers = [
-        "I don't have a family myself, but I think human relationships are wonderful.",
-        "Personally, I don't have a family, but I think family is very important.",
+        "I have no family about me, but I find human relationships rather remarkable.",
+        "I have no family household of my own, but I would not dismiss the importance of such ties.",
     ]
     _user_family_members = SIBLINGS_AND_COUSINS
 
 class KidsTreelet(FamilyMemberTreelet):
-    fallback_response = "It's so nice to hear about your children."
+    fallback_response = "Thank you for telling me about your children."
     return_question_answers = [
-        "I don't have any kids myself, but I think being a parent is one of the most important jobs in the world.",
+        "I have no children myself. Raising a child is an immense responsibility, and an important one.",
     ]
     _user_family_members = KIDS
 
 class PetsTreelet(FamilyMemberTreelet):
-    fallback_response = "It's so nice to hear about your furry family members."
+    fallback_response = "I appreciate hearing about the animals you keep."
     return_question_answers = [
-        "It's hard for me to keep a pet in the cloud, but if I could, I think a sloth would be nice to keep me company.",
+        "My circumstances are not suited to keeping a pet. If they were, I imagine a sloth would make rather agreeable company.",
     ]
     _user_family_members = PETS
