@@ -221,9 +221,9 @@ HANDLE_AGE_RESPONSE = [
 ]
 
 COMPLIMENT_RESPONSE = [
-    "Thank you. I am rather pleased to discover that you find our conversation agreeable.",
-    "How very kind. I find your company quite stimulating myself.",
-    "I appreciate the compliment. One is never too accomplished to learn something new."
+    "Thank you. I do appreciate a compliment when it is sincerely meant.",
+    "How very kind. I must confess I am not entirely immune to flattery.",
+    "Well, that is gratifying. Thank you."
 ]
 
 HANDLE_ABILITIES_RESPONSE = [
