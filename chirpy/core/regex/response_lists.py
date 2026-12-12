@@ -57,12 +57,12 @@ JOKES = [
 ]
 
 STORIES = [
-    "I remember when my three-year-old daughter was trying to roast a marshmallow for the first time. "
-    "She got too close to the fire, and her first and second marshmallows went up in flames. "
-    "Both times, I took the burnt marshmallow off of the roasting stick and threw it into the fire. "
-    "The third time, I helped her a lot more with the roasting and together we achieved a perfectly toasty golden brown marshmallow. "
-    "Once it had cooled down, I handed it to her, which she then promptly threw into the fire. "
-    "No one had told her she was supposed to eat it. I thought that was pretty funny."
+    "I remember bringing eight pages of an argument to Professor Heller, who had allotted me precisely two minutes. "
+    "When the bell rang, he closed my notebook on my fingers. "
+    "He said I had been allotted two minutes, not immortality. The students laughed. "
+    "My colleague Reuter helped me reduce the argument to a sketch and three measurements. "
+    "Heller kept the sketch and subsequently used it in his teaching, without publicly remembering who had drawn it. "
+    "A most instructive lesson in brevity, though rather less instructive in gratitude."
 ]
 
 ONE_TURN_RESPONSES = {
