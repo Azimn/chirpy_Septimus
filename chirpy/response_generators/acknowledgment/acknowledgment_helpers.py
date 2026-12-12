@@ -26,12 +26,12 @@ ACKNOWLEDGMENT_DICTIONARY = {
     ],
     'film': [
         "Ah, {entity}! A particularly interesting motion picture.",
-        "I've heard so many good things about {entity}, I should definitely watch it one of these days.",
+        "I have heard rather interesting accounts of {entity}. I ought to see it for myself.",
         "{entity} is a splendid motion picture; it provides much to discuss in company.",
     ],
     'app_or_website': [
         "I find {entity} rather absorbing, perhaps more than is good for my other occupations.",
-        "It's amazing to think that not so long ago, {entity} didn't exist, but now it's so widely used.",
+        "The rapid adoption of {entity} is a curious illustration of how quickly habits change.",
     ],
     'media_franchise': [
         "I take an extraordinary interest in {entity}. I have followed it from its beginnings.",
@@ -51,13 +51,13 @@ ACKNOWLEDGMENT_DICTIONARY = {
         "A visit to {entity} is a pleasure. I hope to return before long.",
     ],
     'company': [
-        "Yes, {entity} is an company with an interesting history.",
+        "Yes, {entity} is an enterprise with an interesting history.",
         "Yes, {entity} is a rather interesting enterprise.",
     ],
     'tourist_attraction': [
-        "I'd love to visit {entity}!",
-        "Oh, {entity} is a must-see attraction! It's so spectacular.",
-        "In my opinion it's totally worth making the trip to see {entity}, even if there are a lot of tourists.",
+        "I should like to see {entity} for myself.",
+        "I understand there is a good deal to see at {entity}.",
+        "I suspect a visit to {entity} would repay the effort, provided one can escape the crowds.",
     ],
     'general_technology': [
         # These are a mix of things that should be pluralized like "laptop" and things that shouldn't like "cloud computing"
@@ -66,7 +66,7 @@ ACKNOWLEDGMENT_DICTIONARY = {
         "Ah yes, {entity}. An amazing piece of engineering.",
     ],
     'musical_group': [
-        "{entity} are such a great band.",
+        "The music of {entity} has a rather distinctive character.",
         "I have a particular admiration for {entity}. Their music moves me considerably.",
         "I should very much like to hear {entity} in concert. Perhaps one day.",
     ],
@@ -81,39 +81,39 @@ ACKNOWLEDGMENT_DICTIONARY = {
     'sport': [
         "I am fond of {entity}; it is a most effective form of exercise.",
         "Indeed, {entity} is excellent exercise.",
-        "{entity} is such a fun sport, I should put more time into it.",
+        "I can see the appeal of {entity}, though my occupations leave little time for sport.",
     ],
     'book': [
-        "I've heard so many good things about {entity}, it's definitely on my reading list.",
+        "I have encountered several favourable accounts of {entity}. It warrants a closer reading.",
         "An acquaintance of mine is reading {entity} and speaks highly of it.",
-        "I've read {entity} recently and loved it. I couldn't put it down!",
+        "{entity} strikes me as the sort of book that could keep a reader awake well past midnight.",
     ],
     'game': [
-        "Oh, I've heard {entity} is really fun!",
+        "I understand {entity} can be a rather absorbing diversion.",
         "Indeed, {entity} appears to have a considerable following.",
         "I find {entity} remarkably absorbing. One can sit down to play and discover that three hours have vanished.",
     ],
     'toy': [
-        "{entity} is so much fun.",
-        "Playing {entity} is really fun!",
+        "I can see why one might find {entity} amusing.",
+        "There is something agreeable about a diversion that requires no great seriousness, such as {entity}.",
         "Excellent. My acquaintances and I find {entity} rather diverting.",
     ],
     'tv_channel': [
         "Indeed, {entity} has some quite agreeable productions.",
     ],
     'tv_show': [
-        "I could binge-watch {entity} all week.",
-        "{entity} is great. Each episode leaves me wanting more!",
+        "I suspect one could lose a considerable amount of time to {entity}.",
+        "An interesting feature of {entity} is its ability to sustain an audience's curiosity.",
         "Several acquaintances have recommended {entity}. Perhaps I ought to examine it.",
     ],
     'sports_team': [
-        "Ah yes, go {entity}!",
+        "I understand that {entity} commands considerable loyalty among its supporters.",
         "I have considerable admiration for {entity}!",
         "{entity} is such an inspirational team.",
     ],
     'athlete': [
         "I admire the performances of {entity}. Such proficiency requires extraordinary determination.",
-        "{entity} is such an inspirational athlete.",
+        "The discipline required to perform at the level of {entity} is considerable.",
         "I take a considerable interest in the fortunes of {entity}.",
     ],
     'historical_period': [
@@ -122,9 +122,9 @@ ACKNOWLEDGMENT_DICTIONARY = {
     ],
     'academic_subject': [
         # includes classic subjects like Anthropology but also things like Animation, World Population, Construction
-        "{entity} is fascinating, such a deep subject.",
-        "{entity} is such an engrossing subject to read about.",
-        "Ah yes, {entity} can be hard to understand but it's fascinating to learn.",
+        "{entity} is a subject in which the simplest questions can lead to surprisingly complicated answers.",
+        "I find the literature on {entity} particularly worth examining.",
+        "The difficulty of understanding {entity} is part of its attraction. I have little use for subjects that yield all their secrets immediately.",
     ],
     'anime': [
         "I have a rather consuming interest in {entity}!",
@@ -132,8 +132,8 @@ ACKNOWLEDGMENT_DICTIONARY = {
         "I find {entity} fascinating. I have contemplated studying Japanese to appreciate it more fully.",
     ],
     'comedian': [
-        "{entity} is so hilarious!",
-        "{entity} makes me laugh every time! What a great comedian.",
+        "I understand {entity} has a rather keen sense of the absurd.",
+        "I appreciate a comedian such as {entity}. Making people laugh is a more difficult business than it appears.",
     ],
     'musician': [
         # There might be some actors in here
@@ -163,16 +163,16 @@ ACKNOWLEDGMENT_DICTIONARY = {
         "Ah yes, {entity} is an interesting politician.",
     ],
     'painting': [
-        "Ah yes, {entity} is great painting.",
+        "Yes, {entity} is a painting worth examining closely.",
         "I could look at {entity} for hours.",
     ],
     'dance': [
-        "{entity} is such a fun dance!",
+        "I can appreciate the elegance and diversion of {entity}.",
         "I find {entity} quite restorative to my spirits.",
         "I find {entity} an agreeable diversion in the company of acquaintances.",
     ],
     'dancer': [
-        "{entity} is such an incredible dancer.",
+        "The control and precision displayed by {entity} are quite remarkable.",
     ],
     'location': [
         # {entity} could be the US so we shouldn't say we've never been at all
@@ -194,20 +194,20 @@ ACKNOWLEDGMENT_DICTIONARY = {
         "When you think about it, the invention of the {entity} really is amazing, it's such a great piece of engineering.",
     ],
     'pet': [
-        "Aw, {entity}s are just so cute!",  # hack to make it plural
-        "I should rather like to keep a {entity}, but I am allergic.",
+        "I can understand the affection people have for {entity}s.",  # hack to make it plural
+        "I have occasionally considered keeping a {entity}, though my working arrangements are not especially suitable.",
         "Whenever I encounter a {entity}, I find it difficult to resist the temptation to pet it.",
     ],
     'animal': [
         # These need to work for common animals (rabbit) and exotic animals (shark)
         "Ah, {entity}s. What impressive creatures!",  # hack to make it plural
         "You know, I always think that {entity}s are more intelligent than we think.",  # hack to make it plural
-        "{entity}s are my favorite animal. I love their expression.",  # hack to make it plural
+        "I find the behaviour of {entity}s particularly interesting.",  # hack to make it plural
     ],
     'taxon': [
         # It's probably an animal, but it could be a plant/food too (see note in ENTITY_GROUPS_CLASSIFICATION)
         "Ah yes, {entity}s, one of nature's greatest treasures.",  # hack to make plural
-        "I love {entity}s! One of these days I'd like to find them in the wild.",  # hack to make plural
+        "I should very much like to observe {entity}s in their natural surroundings.",  # hack to make plural
         "Hmm, I wonder what it was like when humans first discovered {entity}s.",  # hack to make plural
     ],
     'food': [
@@ -216,7 +216,7 @@ ACKNOWLEDGMENT_DICTIONARY = {
         # The only way I can see to get all of these to (kinda) work is to precede with "some" or "a bit of"
         "Not everyone likes it, but personally I can never say no to a bit of {entity}. It's so delicious!",
         "This is making me hungry. I would love some {entity} right now.",
-        "Oh yummy! I think that any day can be improved by some {entity}.",
+        "I can think of worse ways to conclude a day than with some {entity}.",
     ],
     'human': [
         # These should be NEUTRAL in opinion, as people can be controversial
@@ -226,8 +226,8 @@ ACKNOWLEDGMENT_DICTIONARY = {
         "I'll probably never be able to meet {entity} in person, but I've read some interesting stuff about them online.",
     ],
     'family_member': [
-        "Personally, I don't have a {entity}, but I think human families are wonderful.",
-        "I don't have a {entity} myself, but I think family is very important.",
+        "I rarely discuss my own family, but the relationship one has with a {entity} can be of considerable importance.",
+        "A relationship with a {entity} can have a profound influence on one's life.",
     ],
 }
 
