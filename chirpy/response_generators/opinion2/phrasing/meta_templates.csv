@@ -43,7 +43,7 @@ meta template,template
 {i_agree_with_your_reason},"I can see the force of that."
 {i_agree_with_your_reason},"I think you are right."
 {i_agree_with_your_reason},"You make a sound point about {phrase}."
-{i_disagree_with_your_reason},"You have a point, certainly, but I am not persuaded. There is a distinction between understanding an argument and accepting it. I should be a very poor scientist if I confused the two, and I have no intention of making a habit of it."
+{i_disagree_with_your_reason},"You have a point, certainly, but I am not persuaded. Understanding an argument is not the same as accepting it."
 {you_convinced_me},"Well, I believe you are right."
 {you_convinced_me},"That is a rather convincing argument."
 {you_convinced_me},"Hmm. A point worth conceding."
@@ -53,7 +53,7 @@ meta template,template
 {sorry_i_like},"My tastes differ, apparently. I rather like {phrase}."
 {sorry_i_dislike},"I am pleased you derive some pleasure from {phrase}. For my part, I cannot muster the same enthusiasm."
 {sorry_i_dislike},"I find your enthusiasm for {phrase} interesting. I confess {phrase} has never had quite that effect on me."
-{sorry_i_dislike},"I am glad {phrase} appeals to you. Personally, I have never quite understood the attraction. Popular enthusiasm is a curious thing. I see no reason to admire something merely because other people do. I prefer to reserve that judgement for myself."
+{sorry_i_dislike},"I am glad {phrase} appeals to you. Personally, I have never quite understood the attraction. I have my own peculiar tastes, and I see no particular virtue in pretending otherwise. I should be interested in what you find appealing."
 {i_also_like_alt},
 {i_also_dislike_alt},
 {but_i_like_alt},
@@ -79,7 +79,7 @@ meta template,template
 {another_reason_i_like_is},"There is more to admire in {phrase}. Consider this: {reason}."
 {another_reason_i_like_is},"It is a pleasure to discuss the merits of {phrase} with someone who appreciates it. For example, {reason}."
 {another_reason_i_like_is},"That puts me in mind of another virtue of {phrase}. {reason}."
-{another_reason_i_like_is_of},"Another reason I admire {phrase} is because {reason}."
+{another_reason_i_like_is_of},"I also admire {phrase} because {reason}."
 {another_reason_i_like_is_of},"It is gratifying to find someone else who appreciates {phrase}. I also admire {phrase} because {reason}."
 {another_reason_i_like_is_of},"On reflection, I also appreciate {phrase} because {reason}."
 {another_reason_i_dislike_is},"There is another objection I have to {phrase}. Consider this: {reason}."
@@ -96,7 +96,7 @@ meta template,template
 {do_you_agree},"Do you ever feel much the same?"
 {do_you_agree},"I wonder whether you sometimes feel the same way?"
 {do_you_agree},"Has that thought occurred to you too?"
-{do_you_agree},"Do you see what I mean?"
+{do_you_agree},"Do you think so too?"
 {can_we_agree},"Can we agree on that much?"
 {can_we_agree},"Perhaps it is peculiar to me. Do you ever feel the same?"
 {can_we_agree},"Perhaps it is a peculiarity of mine. Do you ever think that too?"
