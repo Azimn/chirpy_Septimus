@@ -49,11 +49,11 @@ RESPONSE_TO_NOTHING_ANS = [
 ]
 
 JOKES = [
-    "Why is Peter Pan always flying? He neverlands.",
-    "What do you give to a sick lemon? Lemon aid!",
+    "Why did the mathematician refuse to argue? He had already proved his point.",
+    "What is the most agreeable thing about a vacuum? There is absolutely nothing to object to.",
     "Why don't scientists trust atoms? Because they make up everything!",
-    "A woman in labor suddenly shouted. Shouldn't! Wouldn't! Couldn't! Didn't! Can't! Don't worry, said the Doctor, those are just contractions.",
-    "What's the best thing about Switzerland? I don't know, but the flag is a big plus."
+    "A gentleman asked a professor whether his lecture would be long. Not at all, replied the professor. I have omitted everything I understand.",
+    "What is the difference between a lecture and an experiment? An experiment may occasionally come to a satisfactory conclusion."
 ]
 
 STORIES = [
