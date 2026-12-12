@@ -124,8 +124,8 @@ def section_prompt_text(entity: str, sections: List[str], repeat=False):
 
     if repeat:
         prompts = [f"If you'd like, we could also talk about {entitys_section_choices}.",
-                   f"Well, I've also read about {entitys_section_choices}, if that sounds interesting to you.",
-                   f"I think {entitys_section_choices} {is_are} pretty interesting too. Wanna hear about {them_it}?",
+                   f"I have also read about {entitys_section_choices}, should the matter interest you.",
+                   f"I find {entitys_section_choices} {is_are} rather intriguing as a subject. Would you care to hear about {them_it}?",
                    f"{entitys_section_choices} are rather fascinating. Do you want to hear more about {them_it}?"]
     else:
         of_entity = f"of {entity}" if entity not in section_choices else ""
@@ -133,8 +133,8 @@ def section_prompt_text(entity: str, sections: List[str], repeat=False):
         prompts = [f"You know, I happen to know a thing or two about {entitys_section_choices}, if you're interested in talking about{any_of} that?",
                    f"I find {entitys_section_choices} rather fascinating. Would you care to hear about{any_of} that?",
                    f"Come to think of it, I did read something the other day about {entitys_section_choices}, if you're interested in hearing about{any_of} that.",
-                   f"Personally, I think the {section_choices} {of_entity} {is_are} quite remarkable. Are you interested in talking about{any_of} that?",
-                   f"The {section_choices} {of_entity} {is_are} really interesting. Would you like to talk about{any_of} that?"]
+                   f"To my mind, the {section_choices} {of_entity} {is_are} quite remarkable. Would you care to discuss{any_of} that?",
+                   f"The {section_choices} {of_entity} {is_are} a matter of considerable interest. Would you care to discuss{any_of} that?"]
     return prompts
 
 
@@ -309,7 +309,7 @@ class DiscussArticleTreelet(Treelet):
             return random.choice(["Alright, ", "Okay, ", "No worries, "])
         elif ResponseType.NEG_SENTIMENT in response_types:
             if ResponseType.OPINION in response_types: # negative opinion
-                return "That's an interesting take, "
+                return "An interesting point of view, "
             else: # expression of sadness
                 return random.choice(COMMISERATION_ACKNOWLEDGEMENTS)
         # elif ResponseType.NEUTRAL_SENTIMENT in response_types:

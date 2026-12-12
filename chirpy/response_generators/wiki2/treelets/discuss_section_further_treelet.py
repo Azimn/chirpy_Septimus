@@ -130,7 +130,7 @@ class DiscussSectionFurtherTreelet(Treelet):
                     text = open_question.format(entity=cur_entity.talkable_name)
         if text is None:
             text = self.choose(open_answer_prompts(cur_entity))
-        return random.choice(["Anyway, I was wondering, ", "In any case, I was wondering, "]) + text
+        return random.choice(["In any event, I wonder, ", "In any case, I should like to ask, "]) + text
 
     def get_initial_acknowledgement(self, section: WikiSection, elab_available: bool):
         """
@@ -143,11 +143,11 @@ class DiscussSectionFurtherTreelet(Treelet):
         if ResponseType.CONFUSED in response_types or ResponseType.KNOW_MORE in response_types:
             if elab_available:
                 if ResponseType.CONFUSED in response_types:
-                    ack = "Sorry if that wasn't clear, let me elaborate."
+                    ack = "Perhaps I was not sufficiently clear. Permit me to elaborate."
                 else:
                     ack = "Well, I also know that"
             else:
-                ack = f"Unfortunately, I don't know much else about {section.page_title}'s {section.title}."
+                ack = f"Unfortunately, I have exhausted my knowledge of {section.page_title}'s {section.title}."
 
         elif ResponseType.DIDNT_KNOW in response_types:
             ack = self.choose(RESPONSE_TO_DIDNT_KNOW)

@@ -58,9 +58,9 @@ class GetOpinionTreelet(Treelet):
         first_person_reasons = [r for r in reasons if contains_first_person_word(r)]
         non_first_person_reasons = [r for r in reasons if not contains_first_person_word(r)]
         if len(non_first_person_reasons) > 0:
-            return f"I know some people {liking} it because {random.choice(non_first_person_reasons)}."
+            return f"I understand that some people {liking} it because {random.choice(non_first_person_reasons)}."
         else:
-            return f"Personally, I feel like {random.choice(first_person_reasons)}."
+            return f"For my part, I feel that {random.choice(first_person_reasons)}."
 
     def get_acknowledgement(self):
         state, utterance, response_types = self.get_state_utterance_response_types()

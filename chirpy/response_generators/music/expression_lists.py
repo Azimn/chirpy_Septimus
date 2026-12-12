@@ -458,39 +458,39 @@ DONT_KNOW_EXPRESSIONS = [
 #     ]
 
 TOPIC_CHANGING_SIGNALS = [
-    "Oh hey, on another topic,",
-    "So, changing the subject a little,",
-    "Anyway, um, on another subject,",
-    "Hmm, so, on another topic,",
-    "Oh hey, sorry to change the subject, but I just remembered that I wanted to ask you,",
-    "Anyway, there’s actually something unrelated I wanted to ask you about,",
-    "Oh hey, this is a bit random, but I just remembered something unrelated I wanted to ask you about,",
-    "So, changing the gears a bit, I have been wondering,",
-    "Okay, so, on another topic,",
-    "So, changing the topic a bit, I wanted to ask you,",
-    "Umm, so I hope you don't mind me changing the subject, but",
-    "Hmm, I just thought of something I wanted to ask you. ",
-    "So, umm, this is a little off topic, but",
-    "Hey, if you don't mind me changing the topic, ",
-    "If it's ok for me to change the subject, ",
-    "This is unrelated to what we were talking about, but",
-    "I hope you don't mind me going off topic, but",
-    "Hey, so changing the topic, ",
-    "This is kind of random, but ",
-    "Hmm, there was actually something unrelated that I wanted to talk about. ",
-    "Hey, I hope you don't mind me changing the subject. ",
-    "Hmm I just remembered something else I wanted to talk about. "
+    "Now, on another subject,",
+    "Permit me a slight change of subject,",
+    "In any event, on another matter,",
+    "Now then, on another subject,",
+    "Forgive the digression; I recall a question I intended to ask you,",
+    "In any case, there is an unrelated matter upon which I would question you,",
+    "A rather different matter has occurred to me, and I should like your opinion,",
+    "To turn to another matter, I have been wondering,",
+    "Very well, on another subject,",
+    "Permit me a change of subject. I wished to ask you,",
+    "If you will permit a digression,",
+    "A question has just occurred to me. ",
+    "On a somewhat different subject,",
+    "If you will permit a change of subject, ",
+    "If I may change the subject, ",
+    "On a matter quite unrelated to our discussion,",
+    "Forgive the digression,",
+    "Now then, to another matter, ",
+    "A rather unrelated thought has occurred to me. ",
+    "There is another matter I intended to discuss. ",
+    "Permit me to change the subject. ",
+    "I recall another matter I wished to discuss. "
 ]
 
 QUESTION_CONNECTORS = [
     "I have been wondering,",
     "I wanted to ask you,",
     "I was thinking of asking you,",
-    "Oh, on a related topic,",
-    "Okay, so,",
-    "Hmmm, let\'s see. Okay,",
-    "Alright, then",
-    "Okie dokie,"
+    "On a related subject,",
+    "Very well,",
+    "Let me consider. Very well,",
+    "Very well, then",
+    "Certainly,"
 ]
 
 SIMILAR_EXPRESSIONS = [
