@@ -69,12 +69,14 @@ class OneTurnHackResponseGenerator(ResponseGenerator):
 
         # # Check for user asking to repeat
         elif say_that_again_slots is not None: # TODO: fold into the abrupt_initiative_check
-            logger.primary_info('One-turn-hack detected say-that-again intent - changing topic')
-            CLARIFICATION_COMPLAINT_RESPONSE = [
-                "Oh no, I think I wasn't clear. Let's talk about something else.",
-                "It sounds like I wasn't clear. Can we move onto something else?"
-            ]
-            response, needs_prompt = self.choose(CLARIFICATION_COMPLAINT_RESPONSE), True
+            logger.primary_info('One-turn-hack detected say-that-again intent')
+            history = self.get_conversation_history()
+            previous = history[-1] if history else None
+            if isinstance(previous, str) and previous.strip():
+                response = previous
+            else:
+                response = "Forgive me. Which part would you like me to repeat?"
+            needs_prompt = False
 
         elif request_name_slots is not None: #  TODO: fold into utility
             logger.primary_info('One-turn-hack detected user requesting name')

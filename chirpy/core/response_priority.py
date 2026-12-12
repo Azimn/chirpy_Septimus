@@ -59,6 +59,7 @@ class TiebreakPriority(Enum):
     OFFENSIVE_USER = 200
     COMPLAINT = 175
     RED_QUESTION = 150
+    ONE_TURN_HACK = 125
     LAUNCH = 100
     TRANSITION = 71
     PERSONAL_ISSUES = 69
