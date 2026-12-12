@@ -2,23 +2,23 @@ import random
 
 def compliment_user_musician_choice():
     return [
-        'You have really great taste in music!',
-        'You sound like a real music buff!',
-        'Your taste in music is awesome!',
+        'You have rather discerning musical tastes.',
+        'You seem to take music quite seriously.',
+        'A most agreeable choice of musician.',
     ]
 
 def compliment_user_song_choice():
     return [
-        'That\'s a great song I love it!',
-        'I am so in love with that song too!',
-        'Yes that seems like a really nice song!',
-        'I\'m sure that sounds amazing!',
+        'An excellent song. I am very fond of it.',
+        'That is a song for which I have a particular affection, too.',
+        'Yes, that sounds like a rather agreeable song.',
+        'I imagine it sounds quite remarkable.',
     ]
 
 def til(til):
     return random.choice([
-        f'I found out that {til}. Isn\'t that interesting?',
-        f'I learned that {til}. What do you think about that?',
-        f'Did you know that {til}?',
-        f'I just found out the other day that {til}. Isn\'t that fascinating? What do you think?',
+        f'I discovered that {til}. Rather interesting, is it not?',
+        f'I learned that {til}. What do you make of that?',
+        f'Were you aware that {til}?',
+        f'Only the other day I discovered that {til}. Fascinating, I thought. What do you think?',
     ])
