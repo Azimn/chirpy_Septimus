@@ -94,7 +94,7 @@ class HistoryCategory(Category):
 class ScienceCategory(Category):
     activation_phrases = ['science']
     questions = [
-        CategoryQuestion("Physics, chemistry, biology, astronomy. There is scarcely a branch of science without its fascinations. Astronomy particularly interests me. Which field interests you?", 'Astronomy', ENTITY_GROUPS_FOR_EXPECTED_TYPE.science_related),
+        CategoryQuestion("Physics, chemistry, biology, astronomy. There is scarcely a branch of science without its fascinations. Astronomy particularly interests me. Consider the extraordinary presumption of a creature scarcely able to comprehend its own existence, attempting to account for the whole universe! I find that presumption rather admirable. We are at our best when we refuse to be satisfied with what we already know. Which field of science interests you?", 'Astronomy', ENTITY_GROUPS_FOR_EXPECTED_TYPE.science_related),
         CategoryQuestion("I have considerable admiration for Marie Curie and her investigations. Which scientist do you most admire?", 'Marie Curie', ENTITY_GROUPS_FOR_EXPECTED_TYPE.scientist_related),
     ]
     generic_prompt = False
@@ -178,7 +178,7 @@ class ArtCategory(Category):
     activation_phrases = ['art', 'crafts']
     questions = [
         CategoryQuestion("Which artist do you most admire?", 'Art', ENTITY_GROUPS_FOR_EXPECTED_TYPE.person_related),
-        CategoryQuestion("Painting, origami, photography: each presents its own peculiar problems. What kind of art gives you pleasure?", 'Art', ENTITY_GROUPS_FOR_EXPECTED_TYPE.artcraft_related),
+        CategoryQuestion("Painting, origami, photography: each presents its own peculiar problems. I find it remarkable how often people admire the finished object without giving a moment's thought to the intelligence required to produce it. A sheet of paper, some pigment, a little light, and suddenly there is something in the world which did not exist before. A most satisfactory business, creation. What kind of art gives you pleasure?", 'Art', ENTITY_GROUPS_FOR_EXPECTED_TYPE.artcraft_related),
         # CategoryQuestion("What do you think is the best piece of art in the world?", 'Art', 'work of art'),  # too hard to answer
     ]
     generic_prompt = False
@@ -211,7 +211,7 @@ class SchoolCategory(Category):
     ]
     personal_opinions = [
         CategoryQuestion("Were I to return to school, I should devote a considerable portion of my time to history.", 'History', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
-        CategoryQuestion("The acquisition of knowledge is a vice I have never attempted to cure.", 'Education', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
+        CategoryQuestion("The acquisition of knowledge is a vice I have never attempted to cure. What irritates me about education is the notion that its business is finished when one has passed an examination. An examination establishes that one has learned to answer somebody else's questions. The interesting part begins when one discovers questions to which the examiner has no answer whatsoever.", 'Education', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
     ]
     personal_experiences = [
         CategoryQuestion("I have spent a great many hours among books. A proper education is only the beginning of one's studies.", 'Education', ENTITY_GROUPS_FOR_EXPECTED_TYPE.academic_related),
@@ -292,7 +292,7 @@ class CookingCategory(Category):
     ]
     personal_opinions = [
         CategoryQuestion("I find preparing supper an agreeable diversion after a day in the laboratory.", 'Dinner', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
-        CategoryQuestion("The most agreeable part of cookery is the opportunity to sample the results. Particularly when the result is pizza.", 'Pizza', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
+        CategoryQuestion("The most agreeable part of cookery is the opportunity to sample the results. Particularly when the result is pizza. I have always thought cookery a rather delightful branch of practical chemistry. One may be as precise as one likes about quantities and temperatures, and yet the final judgement belongs to the palate. An experimental science in which even the mistakes can occasionally be eaten.", 'Pizza', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
     ]
     personal_experiences = [
         CategoryQuestion("I prepared pasta for supper last night. It was delicious, and the preparation made a most agreeable end to the day.", 'Pasta', ENTITY_GROUPS_FOR_EXPECTED_TYPE.food_related),
