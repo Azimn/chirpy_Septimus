@@ -1,0 +1,68 @@
+name: Isolated entity linker recovery probe
+on:
+  push:
+    branches: [recovery/entity-linker-contract-20261212]
+    paths:
+      - 'recovery/entity_linker_probe.py'
+      - '.github/workflows/entity-linker-recovery-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [glinker, relik, lela]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '2'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Validate harness without models
+        run: python recovery/entity_linker_probe.py selftest
+      - name: Install GLiNKER in isolation
+        if: matrix.provider == 'glinker'
+        run: |
+          git clone --depth 1 https://github.com/Knowledgator/GLinker.git /tmp/glinker
+          git -C /tmp/glinker rev-parse HEAD | tee source-revision.txt
+          python -m pip install /tmp/glinker
+      - name: Install ReLiK in isolation
+        if: matrix.provider == 'relik'
+        run: python -m pip install 'relik[faiss]'
+      - name: Install LELA in isolation
+        if: matrix.provider == 'lela'
+        run: |
+          git clone --depth 1 https://github.com/dig-team/LELA.git /tmp/lela
+          git -C /tmp/lela rev-parse HEAD | tee source-revision.txt
+          python -m pip install -e /tmp/lela
+          echo "LELA_ROOT=/tmp/lela" >> "$GITHUB_ENV"
+      - name: Record dependency versions and run inference
+        env:
+          PROVIDER: ${{ matrix.provider }}
+        run: |
+          python -m pip freeze > dependencies.txt
+          /usr/bin/time -v -o resource-usage.txt python recovery/entity_linker_probe.py "$PROVIDER" --output entity-linker-report.json
+      - name: Record downloaded model snapshots
+        if: always()
+        run: |
+          if [ -d "$HOME/.cache/huggingface/hub" ]; then
+            find "$HOME/.cache/huggingface/hub" -path '*/snapshots/*' -maxdepth 3 -type d > model-snapshots.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entity-linker-${{ matrix.provider }}
+          path: |
+            entity-linker-report.json
+            dependencies.txt
+            source-revision.txt
+            resource-usage.txt
+            model-snapshots.txt
+          if-no-files-found: warn
