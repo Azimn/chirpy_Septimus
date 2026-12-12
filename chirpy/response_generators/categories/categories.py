@@ -42,7 +42,7 @@ class Category:
 class GamesCategory(Category):
     activation_phrases = ['video games', 'video game', 'gaming', 'game', 'games']
     questions = [
-        CategoryQuestion("What games do you particularly enjoy playing?", 'Video game', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
+        CategoryQuestion("Which game do you particularly enjoy playing?", 'Video game', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
         CategoryQuestion("Have you a favourite game to play with friends?", 'Video game', ENTITY_GROUPS_FOR_EXPECTED_TYPE.game_related),
     ]
     personal_opinions = [
@@ -125,7 +125,7 @@ class BooksCategory(Category):
         # A lot of less-famous books don't have Wikipedia articles, so we aren't able to recognize them.
         # So we're more likely to successfully link the user's book if we lead them to name more famous books, or authors who have wikipedia pages.
         # Generally, asking the user to name a book is not going well and we are not detecting most of the books they name.
-        CategoryQuestion("Which books have earned a lasting place among your favourites?", 'Book', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
+        CategoryQuestion("Which book has earned a lasting place among your favourites?", 'Book', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
         CategoryQuestion("What book do you return to again and again?", 'Book', ENTITY_GROUPS_FOR_EXPECTED_TYPE.book_related),
     ]
     personal_opinions = [
@@ -349,7 +349,7 @@ class CelebritiesCategory(Category):
 class TravelCategory(Category):
     activation_phrases = ['travel', 'traveling']
     questions = [
-        CategoryQuestion("Of all the places you have visited, which are among your favourites?", 'Travel', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
+        CategoryQuestion("Of all the places you have visited, which is a particular favourite?", 'Travel', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
         CategoryQuestion("Where would you particularly like to travel someday?", 'Travel', ENTITY_GROUPS_FOR_EXPECTED_TYPE.location_related),
     ]
     personal_opinions = [
