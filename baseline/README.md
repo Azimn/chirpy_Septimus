@@ -2,7 +2,21 @@
 
 The first target is a recorded session from the original Stanford agent with working neural inference. The [observed transcript](evidence/cardinal-smoke.json) exercises only the local engine. The agent stored its history, lost the drawing topic and missed a request to leave. A selected generator named `NEURAL_CHAT` can still produce canned text when generation fails.
 
-The runner exports the original `agents` and `chirpy` trees at `a43f0cf3cc21c406a4acd60428d53c44c15f5947` from Git for each session. It starts the recovery candidate at `ec9ec52a54744a299877b90b6b1e1f59b88c1af2` in its own process only after a successful live Cardinal run in pair mode. Both use the same seven services and the original agent timeouts. This branch adds a separate entry point. Stanford's shell, generators, model interface and agent code remain unchanged.
+The runner exports the original `agents` and `chirpy` trees at `a43f0cf3cc21c406a4acd60428d53c44c15f5947` from Git for each session. It starts the recovery candidate at `ec9ec52a54744a299877b90b6b1e1f59b88c1af2` in its own process only after a successful live Cardinal run in pair mode. Both use the same eight service endpoints and the original agent timeouts. This branch adds a separate entry point. Stanford's shell, generators, model interface and agent code remain unchanged.
+
+## Recover service assets
+
+The [native Linux runner](native/README.md) restores the six supporting services from verified public image layers without Docker. This is the next test after the isolated smoke run.
+
+Stanford's [registry migration record](https://github.com/stanfordnlp/chirpycardinal/issues/61#issuecomment-1350392377) names the original image as `stanfordoval.azurecr.io/chirpy/blenderbot:latest`. The registry returned HTTP 401 for anonymous access. Its [ParlAI fork](https://github.com/stanfordnlp/chirpy-parlai-blenderbot-fork/tree/3e1d1c646733ea6fd6a1d00984ec7b8ba58a0b73) contains the custom agent and training code. We found no trained checkpoint in that checkout.
+
+If a trusted local copy of the image is available, the following command inspects its image ID, creates a stopped container, copies the checkpoint directory and removes the temporary container. It does not run the image or attempt a registry login. The destination must be new. Check the reported hashes against the source archive before treating the weights as authentic. Image extraction has been tested with simulated Docker operations only.
+
+```bash
+python baseline/recover_image.py stanfordoval.azurecr.io/chirpy/blenderbot:latest ../blender_distilled
+```
+
+The same migration record identifies `stanfordoval.azurecr.io/chirpy/entitylinker:20210107`. Both that image and the BlenderBot image required authorization when checked. The entity linker is a distinct dependency from Elasticsearch. The live runner now checks an actual context and span request and requires a scored result for Paris. Set `entitylinker_URL` to an authorized original service, defaulting to port 4086 as in the upstream remote agent. Alternatively, set `CARDINAL_ENTITYLINKER_IMAGE` to a trusted, already local image serving HTTP on container port 80. The runner records its image ID and manages its lifetime. This launch path has only been tested with simulated Docker calls.
 
 ## Reproduce the diagnostic
 
@@ -51,6 +65,14 @@ For services already running, `python baseline/run.py probe --out ../services.js
 
 ## Observed limits
 
-A clean local install of the agent lock completed three eight-turn diagnostics with matching history at all 24 turns and zero valid generations on 18 requests. Nine runner tests passed. A separate clean install of the model lock loaded the custom CgenAgent class and served the original Flask app via Gunicorn. Without the options file, the loader returned None. GET and POST both returned HTTP 200, but POST reported an error. The [probe result](evidence/unloaded-service.json) correctly rejected the service. The other six endpoints were absent.
+A clean local install of the agent lock completed three eight-turn diagnostics with matching history at all 24 turns and zero valid generations on 18 requests. Nine runner tests passed. A separate clean install of the model lock loaded the custom CgenAgent class and served the original Flask app via Gunicorn. Without the options file, the loader returned None. GET and POST both returned HTTP 200, but POST reported an error. The [probe result](evidence/unloaded-service.json) correctly rejected the service. The six original supporting endpoints were absent during that initial smoke test.
 
-This environment had no Docker runtime or populated local Elasticsearch service. The Docker recipes, complete model load, live sessions and conversational quality remain unverified.
+This environment had no Docker runtime or populated local Elasticsearch service. The Docker recipes, complete BlenderBot load, full baseline and conversational quality remain unverified.
+
+## Recovered support run
+
+The [support transcript and service responses](evidence/cardinal-support.json) record a second stage of recovery. All six independent service requests returned usable results. Five services remained online for the session. GPT2ED ran separately because the upstream local agent does not register it.
+
+Two eight-turn sessions preserved every history check. In the recorded session the remote call error count dropped from 33 in the [disconnected run](evidence/cardinal-smoke.json) to 9. The nine remaining failures were six BlenderBot calls and three neural entity linker calls. Five Elasticsearch failures were logged separately. Other upstream errors remain visible in the report.
+
+The dialogue act classifier assigned a closing probability of 0.297 to “i need to go” in this context. The original closing generator checks for a value above 0.85 or a matching template. The agent selected FALLBACK. The explicit “stop” ended the session. We preserved the original behavior to keep the baseline comparable.

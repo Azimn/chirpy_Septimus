@@ -16,7 +16,24 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(env['blenderbot_URL'], 'http://127.0.0.1:3700')
         self.assertEqual(env['dialogact_URL'], 'http://127.0.0.1:3200')
         self.assertEqual(env['dialogact_URL'], env['dialog_act_URL'])
-        self.assertEqual(set(runtime.IMAGES), set(runtime.PROBES) - {'blenderbot'})
+        self.assertEqual(set(runtime.IMAGES), set(runtime.MANAGED) - {'blenderbot'})
+
+    def test_entity_linker(self):
+        env = {}
+        runtime.configure(env)
+        self.assertEqual(env['entitylinker_URL'], 'http://127.0.0.1:4086')
+        self.assertFalse(runtime.valid('entitylinker', {'result': []}))
+        self.assertFalse(runtime.valid('entitylinker', {'result': [['Paris', 1.0]]}))
+        self.assertFalse(runtime.valid('entitylinker', {'is_question': False, 'question_prob': 0}))
+        self.assertTrue(runtime.valid('entitylinker', {'result': [['Paris', 0.9, 'paris']]}))
+
+    @patch('runtime.subprocess.check_output', side_effect=['sha256:chosen', 'created'])
+    def test_local_linker(self, command):
+        owned, env = [], {}
+        self.assertEqual(runtime.start_entity_linker('local-image', env, owned), 'sha256:chosen')
+        self.assertEqual(owned, ['created'])
+        self.assertEqual(env['entitylinker_URL'], 'http://127.0.0.1:4086')
+        self.assertEqual(command.call_args[0][0][-2:], ['127.0.0.1:4086:80', 'sha256:chosen'])
 
     def test_smoke_isolation(self):
         env = dict(dialog_act_URL='https://invalid.example', ES_HOST='invalid.example')

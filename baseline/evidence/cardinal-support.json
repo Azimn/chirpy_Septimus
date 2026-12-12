@@ -1,0 +1,237 @@
+{
+  "status": "support_diagnostic_only",
+  "services": {
+    "gpt2ed": {
+      "ok": true,
+      "request": {
+        "history": [
+          "I like drawing trees."
+        ]
+      },
+      "sample": [
+        " me too.  i like them too.",
+        " you should get some good ones!",
+        " it's always nice to draw things.",
+        " that is really cool.",
+        " you do?",
+        " how long have you been drawing them?",
+        " i do too, how do you do that?",
+        " do you like to do that?",
+        " oh yeah? do you like to draw them too?",
+        " i do too, they're so beautiful."
+      ]
+    },
+    "corenlp": {
+      "ok": true,
+      "request": {
+        "text": "I like drawing trees.",
+        "annotators": "pos,ner,parse,sentiment"
+      },
+      "sample": [
+        "I",
+        "like",
+        "drawing",
+        "trees",
+        "."
+      ]
+    },
+    "stanfordnlp": {
+      "ok": true,
+      "request": {
+        "text": "I like drawing trees."
+      },
+      "sample": [
+        "I",
+        "like",
+        "drawing",
+        "trees",
+        "."
+      ]
+    },
+    "question": {
+      "ok": true,
+      "request": {
+        "utterance": "Do you like trees?"
+      },
+      "sample": [
+        0.8298787147037583
+      ]
+    },
+    "dialogact": {
+      "ok": true,
+      "request": {
+        "instances": [
+          {
+            "context": "",
+            "utterance": "I like drawing trees."
+          }
+        ]
+      },
+      "sample": [
+        {
+          "statement": 0.004017687320490338,
+          "back-channeling": 0.007811850328858156,
+          "opinion": 0.9292304299869807,
+          "pos_answer": 0.002678196893576733,
+          "abandon": 0.01562513300813412,
+          "appreciation": 0.0015017314434637033,
+          "yes_no_question": 0.0011065884187969788,
+          "closing": 0.0019298143720392251,
+          "neg_answer": 0.0004938426628740617,
+          "other_answers": 0.0008685877168818037,
+          "command": 0.0023229353787000773,
+          "hold": 0.016382162443026253,
+          "complaint": 0.0014681705965171102,
+          "open_question_factual": 0.0006051102991212044,
+          "open_question_opinion": 0.0006492494943506434,
+          "comment": 0.001510209790944396,
+          "nonsense": 0.004468463514790705,
+          "dev_command": 0.0010613056373808619,
+          "correction": 0.0005316951105405591,
+          "opening": 0.0008886694028655459,
+          "clarifying_question": 0.0004528834943874994,
+          "uncertain": 0.0004790261467669255,
+          "non_compliant": 0.003205331713324832,
+          "open_question_personal": 0.0007109248251877653
+        }
+      ]
+    },
+    "g2p": {
+      "ok": true,
+      "request": {
+        "text": "garden"
+      },
+      "sample": [
+        "G",
+        "AA1",
+        "R",
+        "D",
+        "AH0",
+        "N"
+      ]
+    }
+  },
+  "images": {
+    "corenlp": "openchirpy/corenlp@sha256:7650619b4288023dfec3491c1974f473468390ffbaa144ffb20ebecb9fb989dc",
+    "dialogact": "openchirpy/dialogact@sha256:0c6b3649fd457cb123ec0c500f41f9b6c2b1a27c2546c0daf2387d310e857487",
+    "g2p": "openchirpy/g2p@sha256:c4c07d3eb6dd4ddede0bb270176e011a254ce9175435ca2e8a68af6e0b9a646a",
+    "gpt2ed": "openchirpy/gpt2ed@sha256:cd5c2bfdcd41ac34cf99276c21ad8c25c912bda2a003e04baaed1d482c403c11",
+    "question": "openchirpy/questionclassifier@sha256:106d18a64b1680d98884eb22fdc25ccf62e045ab0c98b3f0efb88ac8139995f0",
+    "stanfordnlp": "openchirpy/stanfordnlp@sha256:93ae67f4f4edf0e775ea60fc912a0d20b1af14e9ba65d4eb56407ebf08e8480c"
+  },
+  "transfer": "5c3bf313467b86f1e1418cce9ce01e5a3e8a3309",
+  "blenderbot": false,
+  "entitylinker": false,
+  "elasticsearch": false,
+  "quality_parity_verified": false,
+  "gpt2ed": "independent probe only",
+  "cardinal": {
+    "turns": [
+      {
+        "turn": 0,
+        "user": "",
+        "response": "Hi, this is an Alexa Prize Socialbot. I'd like to get to know you a bit better before we chat! Is it all right if I ask for your name?",
+        "end": false,
+        "closing_probability": 0,
+        "generator": "LAUNCH",
+        "prompt": null,
+        "history_matches": true,
+        "elapsed_ms": 32
+      },
+      {
+        "turn": 1,
+        "user": "yes",
+        "response": "Ok, great! What's your name?",
+        "end": false,
+        "closing_probability": 0.0362890693299952,
+        "generator": "LAUNCH",
+        "prompt": null,
+        "history_matches": true,
+        "elapsed_ms": 441
+      },
+      {
+        "turn": 2,
+        "user": "my name is sam",
+        "response": "Nice to meet you, sam! I'm looking forward to chatting with you today. So, I think one of the best ways to get to know a person is via their stomach. What's one of your favorite things to eat?",
+        "end": false,
+        "closing_probability": 0.0003525216376116187,
+        "generator": "LAUNCH",
+        "prompt": "NEURAL_CHAT",
+        "history_matches": true,
+        "elapsed_ms": 261
+      },
+      {
+        "turn": 3,
+        "user": "i have been learning to draw",
+        "response": "I enjoyed hearing about that. Food is one of life's great pleasures! So What's one of your favorite TV shows?",
+        "end": false,
+        "closing_probability": 0.011510465541408927,
+        "generator": "NEURAL_CHAT",
+        "prompt": "CATEGORIES",
+        "history_matches": true,
+        "elapsed_ms": 247
+      },
+      {
+        "turn": 4,
+        "user": "mostly trees in my garden",
+        "response": "Sorry, I'm not sure how to answer that. There's actually something else I wanted to ask you about, If you could meet any famous person, who would it be?",
+        "end": false,
+        "closing_probability": 0.009930521957460135,
+        "generator": "FALLBACK",
+        "prompt": "CATEGORIES",
+        "history_matches": true,
+        "elapsed_ms": 261
+      },
+      {
+        "turn": 5,
+        "user": "i need to go",
+        "response": "Sorry, I'm not sure how to answer that. Anyway, um, on another subject. What's one of your favorite places you've ever been?",
+        "end": false,
+        "closing_probability": 0.2971539974612717,
+        "generator": "FALLBACK",
+        "prompt": "CATEGORIES",
+        "history_matches": true,
+        "elapsed_ms": 294
+      },
+      {
+        "turn": 6,
+        "user": "yes",
+        "response": "Yeah! Hmm, so, on another topic. I think one of the best ways to get to know a person is via their stomach. What's one of your favorite things to eat?",
+        "end": false,
+        "closing_probability": 0.011223736055910096,
+        "generator": "CATEGORIES",
+        "prompt": "NEURAL_CHAT",
+        "history_matches": true,
+        "elapsed_ms": 230
+      },
+      {
+        "turn": 7,
+        "user": "stop",
+        "response": null,
+        "end": true,
+        "closing_probability": null,
+        "generator": null,
+        "prompt": null,
+        "history_matches": true,
+        "elapsed_ms": 5
+      }
+    ],
+    "status": "diagnostic_only",
+    "stage": "LocalAgent",
+    "failures": {
+      "callables.py#78": 9,
+      "invalid beams": 6,
+      "util.py#225": 5,
+      "callables.py#229": 1,
+      "dialog_manager.py#382": 1
+    },
+    "beam_counts": [],
+    "remote_errors": {
+      "blenderbot": 6,
+      "entitylinker": 3
+    },
+    "model_requests": 6,
+    "turns_with_beams": 0,
+    "commit": "a43f0cf3cc21c406a4acd60428d53c44c15f5947"
+  }
+}

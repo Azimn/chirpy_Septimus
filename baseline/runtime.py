@@ -1,4 +1,4 @@
-"""Provision the seven local HTTP services without touching the agent."""
+"""Provision seven services and verify the separate neural entity linker."""
 import hashlib
 import json
 import math
@@ -26,7 +26,9 @@ PROBES = {
     'g2p': {'text': 'garden'},
     'blenderbot': {'history': [TEXT, 'Where do you draw?', 'In my garden.'],
                    'config': {'temperature': 0.7, 'top_k': 5, 'top_p': 0.9, 'min_length': 10}},
+    'entitylinker': {'context': ['i visited paris last year'], 'spans': [['paris']]},
 }
+MANAGED = tuple(n for n in PROBES if n != 'entitylinker')
 
 
 def git(*args):
@@ -47,7 +49,8 @@ def configure(env, smoke=False):
         else:
             if name == 'dialogact' and not env.get(key):
                 env[key] = env.get('dialog_act_URL', '')
-            env[key] = env.get(key) or 'http://127.0.0.1:' + str(port * 100)
+            local_port = 4086 if name == 'entitylinker' else port * 100
+            env[key] = env.get(key) or 'http://127.0.0.1:' + str(local_port)
     env['dialog_act_URL'] = env['dialogact_URL']
 
 
@@ -65,6 +68,12 @@ def valid(name, data):
         return False
     response = data.get('response')
     try:
+        if name == 'entitylinker':
+            rows = data['result']
+            return (isinstance(rows, list) and bool(rows)
+                    and all(isinstance(r, list) and len(r) == 3 and strings([r[0], r[2]])
+                            and finite(r[1]) for r in rows)
+                    and any(r[2].lower() == 'paris' for r in rows))
         if name == 'question':
             return finite(response[0]) and 0 <= response[0] <= 1
         if name == 'dialogact':
@@ -144,9 +153,19 @@ def build_model():
                         folder], check=True)
 
 
+def start_entity_linker(image, env, owned):
+    """Only start a local image explicitly selected by the operator."""
+    image_id = subprocess.check_output(
+        ['docker', 'image', 'inspect', '--format', '{{.Id}}', image], text=True).strip()
+    args = ['docker', 'run', '-d', '--rm', '-p', '127.0.0.1:4086:80', image_id]
+    owned.append(subprocess.check_output(args, text=True).strip())
+    env['entitylinker_URL'] = 'http://127.0.0.1:4086'
+    return image_id
+
+
 def start(folder, env, owned):
     build_model()
-    for port, name in enumerate(PROBES, 31):
+    for port, name in enumerate(MANAGED, 31):
         args = ['docker', 'run', '--platform', 'linux/amd64', '-d', '--rm',
                 '-p', '127.0.0.1:{}:80'.format(port * 100)]
         if name == 'blenderbot':

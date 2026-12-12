@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 from runtime import (HERE, UPSTREAM, RECOVERY, PARLAI, IMAGES, check_services,
-                     configure, fingerprint, git, start)
+                     configure, fingerprint, git, start, start_entity_linker)
 
 
 def session(ref, env, smoke):
@@ -53,6 +53,9 @@ def execute(args, report, owned):
         report['images'] = IMAGES
         report['parlai'] = PARLAI
         report['stage'] = 'service startup'
+        if env.get('CARDINAL_ENTITYLINKER_IMAGE'):
+            report['entitylinker_image_id'] = start_entity_linker(
+                env['CARDINAL_ENTITYLINKER_IMAGE'], env, owned)
         start(folder, env, owned)
         report['stage'] = 'service readiness'
         report['services'] = check_services(env, wait=180)

@@ -26,11 +26,14 @@ class Evidence(logging.Handler):
         super().__init__()
         self.failures = collections.Counter()
         self.beams = []
+        self.remote_errors = collections.Counter()
 
     def emit(self, record):
         if record.levelno < logging.WARNING and not str(record.msg).startswith('Received this from BlenderBot'):
             return
         msg = record.getMessage()
+        if msg.startswith('RemoteCallable encountered an error when running '):
+            self.remote_errors[msg.split()[6]] += 1
         prefix = 'Received this from BlenderBot remote module: '
         if msg.startswith(prefix):
             try:
@@ -84,6 +87,7 @@ def run(report, smoke):
         reply, state = agent.process_utterance(text)
         end = state['should_end_session']
         row = dict(turn=i, user=text, response=reply, end=end,
+                   closing_probability=(state.get('dialogact') or {}).get('probdist', {}).get('closing'),
                    generator=state.get('selected_response_rg'),
                    prompt=state.get('selected_prompt_rg'),
                    history_matches=state.get('history') == history and state['turn_num'] == i,
@@ -108,6 +112,7 @@ def run(report, smoke):
             time.sleep(0.1)
     actual = covered()
     report.update(failures=dict(evidence.failures), beam_counts=evidence.beams,
+                  remote_errors=dict(evidence.remote_errors),
                   model_requests=len(CACHE), turns_with_beams=sum(t in actual for t in expected))
     if len(report['turns']) < 6 or not end:
         raise RuntimeError('incomplete conversation')

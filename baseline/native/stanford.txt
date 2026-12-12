@@ -1,0 +1,25 @@
+aniso8601==10.0.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.1.8
+Flask==0.11.1
+Flask-RESTful==0.3.5
+future==1.0.0
+gunicorn==19.7.1
+idna==3.10
+importlib-metadata==6.7.0
+itsdangerous==1.1.0
+Jinja2==2.11.3
+MarkupSafe==2.0.1
+numpy==1.16.4
+protobuf==3.20.3
+pytz==2026.6
+requests==2.31.0
+six==1.17.0
+stanfordnlp==0.2.0
+torch @ https://download.pytorch.org/whl/cpu/torch-1.5.0%2Bcpu-cp37-cp37m-linux_x86_64.whl#sha256=691c53c89a7a710c7c5711a7cc1c6453347832bc343aea0b67859ff1c0a47abb
+tqdm==4.68.2
+typing_extensions==4.7.1
+urllib3==2.0.7
+Werkzeug==0.15.3
+zipp==3.15.0
