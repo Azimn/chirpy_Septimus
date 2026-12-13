@@ -1,0 +1,15 @@
+# Aliens dialogue information-retention audit
+
+Baseline a43f0cf3cc21c406a4acd60428d53c44c15f5947; candidate 498bb4693bd18b00286acfa8b5fcbff2ee7d3599. Source blobs 0f4512b92fa636f06f4abfdbdd533df49574c469 and 07704683935ca1fed10ab286233f996091343b70 respectively, chirpy/response_generators/aliens/aliens_responses.py.
+
+Observed source-level losses: monologue 2 removes the estimate of over 100 billion planets and explicit distance-from-star explanation. Monologue 4 removes the object's elongated shape, tumbling, unexplained acceleration and Hawaiian name meaning. QUESTION_RESPONSE removes explicit Einstein attribution. Monologue 5 intentionally removes chatbot identity, but also removes the future artificial intelligence topic; preserve the latter as speculation if compatible with canon. These are information-retention defects or risks, not measured live conversational regressions. Monologue keys 1 through 5, five acknowledgments, GREAT_FILTER elaboration and whitespace normalization remain present.
+
+Provisional replacement for monologue 2 (not installed): "Consider the astonishing multitude of planets scattered throughout the Milky Way, perhaps more than a hundred billion. Some orbit at just the right distance from their stars to permit life. If living beings inhabit those worlds, why have we received no evidence of their existence? Can it really be that we are alone in this vast universe?"
+
+Provisional replacement for monologue 4 (not installed): "Consider the curious object astronomers detected in 2017, known as 'Oumuamua, a Hawaiian name meaning a messenger arriving first from afar. Its inferred elongated shape, tumbling motion and unexpected acceleration provoked considerable speculation. Some even proposed an extraterrestrial probe. I would demand rather better evidence before endorsing that hypothesis. Rather mysterious, don't you think?"
+
+These retain the original discussion affordances while avoiding treating uncertain shape as established fact. Historical setting compatibility remains unresolved, inherited 2017 reference retained rather than silently deleting information.
+
+Paired live cases: accept the offered topic; ask how many planets; ask what makes a planet habitable; ask what the object looked like; ask why its motion was unusual; ask what its name means; challenge the probe hypothesis; ask who said curiosity matters; change topic to gardening. Controls: decline offered topic, quote another person's alien claim, deny interest in astronomy. Record actual route and response, not expected strings. Do not force a monologue route.
+
+No live baseline or last verified Pretorius build established in this run. No engine edits or promotions. Existing draft recovery PRs 3 and 5 and separate PRs 1 and 2 remain untouched. Calibos's Dec 13 reply confirms he will not assume authorization to obtain an inference host from email alone. Do not repeat unchanged escalation. Next: obtain actual original runtime evidence and qualify these proposed text repairs against both references before promotion.
